@@ -1,0 +1,50 @@
+{
+  "sensor": {
+    "name": "SGX-BLD1",
+    "can_interface": "can0",
+    "can_id": "0x256"
+  },
+
+  "decode": {
+    "temperature": {
+      "byte": 0,
+      "scale": 1.0,
+      "offset": -55.0,
+      "unit": "C"
+    },
+
+    "hydrogen": {
+      "msb": 2,
+      "lsb": 3,
+      "scale": 0.01,
+      "unit": "%"
+    },
+
+    "voltage": {
+      "byte": 4,
+      "scale": 0.1,
+      "unit": "V"
+    },
+
+    "humidity": {
+      "byte": 5,
+      "scale": 0.5,
+      "unit": "%"
+    },
+
+    "roll_counter": {
+      "byte": 6
+    },
+  }
+
+  "epics": {
+    "prefix": "SGX:BLD1",
+
+    "pvs": {
+      "temperature": "SGX:BLD1:TEMP",
+      "hydrogen": "SGX:BLD1:H2",
+      "voltage": "SGX:BLD1:VOLTAGE",
+      "humidity": "SGX:BLD1:HUMIDITY",
+      "roll_counter": "SGX:BLD1:ROLLCOUNT"
+    }
+  }

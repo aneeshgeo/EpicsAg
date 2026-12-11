@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>SGX BLD1 Monitor</name>
+  <width>900</width>
+  <background_color>
+    <color name="Canvas" red="245" green="247" blue="250">
+    </color>
+  </background_color>
+  <widget type="rectangle" version="2.0.0">
+    <name>Rectangle</name>
+    <y>10</y>
+    <width>678</width>
+    <height>474</height>
+    <line_color>
+      <color name="Header_Background" red="77" green="77" blue="77">
+      </color>
+    </line_color>
+    <background_color>
+      <color red="122" green="143" blue="255" alpha="222">
+      </color>
+    </background_color>
+    <corner_width>50</corner_width>
+    <corner_height>50</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>SGX-BLD1 SENSOR MONITOR</text>
+    <x>160</x>
+    <y>30</y>
+    <width>600</width>
+    <height>45</height>
+    <font>
+      <font family="SansSerif" style="BOLD" size="24.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Temperature Label</name>
+    <text>Temperature (°C)</text>
+    <x>60</x>
+    <y>100</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Background" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Temperature</name>
+    <pv_name>SGX:BLD1:TEMP</pv_name>
+    <x>350</x>
+    <y>100</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <background_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </background_color>
+    <precision>1</precision>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Hydrogen Label</name>
+    <text>Hydrogen (%)</text>
+    <x>60</x>
+    <y>175</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Background" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Hydrogen</name>
+    <pv_name>SGX:BLD1:H2</pv_name>
+    <x>350</x>
+    <y>175</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <background_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </background_color>
+    <precision>2</precision>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Voltage Label</name>
+    <text>Supply Voltage (V)</text>
+    <x>60</x>
+    <y>250</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Background" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Voltage</name>
+    <pv_name>SGX:BLD1:VOLTAGE</pv_name>
+    <x>350</x>
+    <y>250</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <background_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </background_color>
+    <precision>1</precision>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Humidity Label</name>
+    <text>Humidity (%)</text>
+    <x>60</x>
+    <y>325</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Background" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Humidity</name>
+    <pv_name>SGX:BLD1:HUMIDITY</pv_name>
+    <x>350</x>
+    <y>325</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <background_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </background_color>
+    <precision>1</precision>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Roll Counter Label</name>
+    <text>CAN Roll Counter</text>
+    <x>60</x>
+    <y>400</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Background" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Roll Counter</name>
+    <pv_name>SGX:BLD1:ROLLCOUNT</pv_name>
+    <x>350</x>
+    <y>400</y>
+    <width>250</width>
+    <height>35</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <background_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </background_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+</display>

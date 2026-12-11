@@ -1,0 +1,32 @@
+record(ai, "SGX:BLD1:TEMP") {
+    field(DESC, "SGX-BLD1 Temperature")
+    field(VAL, "0")
+    field(EGU, "degC")
+    field(PREC, "1")
+}
+
+record(ai, "SGX:BLD1:H2") {
+    field(DESC, "SGX-BLD1 Hydrogen")
+    field(VAL, "0")
+    field(EGU, "%")
+    field(PREC, "2")
+}
+
+record(ai, "SGX:BLD1:VOLTAGE") {
+    field(DESC, "SGX-BLD1 Supply Voltage")
+    field(VAL, "0")
+    field(EGU, "V")
+    field(PREC, "1")
+}
+
+record(ai, "SGX:BLD1:HUMIDITY") {
+    field(DESC, "SGX-BLD1 Humidity")
+    field(VAL, "0")
+    field(EGU, "%")
+    field(PREC, "1")
+}
+
+record(longin, "SGX:BLD1:ROLLCOUNT") {
+    field(DESC, "SGX-BLD1 CAN Roll Counter")
+    field(VAL, "0")
+}

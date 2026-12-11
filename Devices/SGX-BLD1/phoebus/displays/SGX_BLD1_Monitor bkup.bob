@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>SGX BLD1 Monitor</name>
+  <width>900</width>
+  <background_color>
+    <color name="Canvas" red="245" green="247" blue="250">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>SGX-BLD1 SENSOR MONITOR</text>
+    <x>30</x>
+    <y>20</y>
+    <width>600</width>
+    <height>45</height>
+    <font>
+      <font family="SansSerif" style="BOLD" size="24.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Temperature Label</name>
+    <text>Temperature (°C)</text>
+    <x>40</x>
+    <y>100</y>
+    <width>250</width>
+    <height>35</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Temperature</name>
+    <pv_name>SGX:BLD1:TEMP</pv_name>
+    <x>330</x>
+    <y>100</y>
+    <width>250</width>
+    <height>35</height>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Hydrogen Label</name>
+    <text>Hydrogen (%)</text>
+    <x>40</x>
+    <y>175</y>
+    <width>250</width>
+    <height>35</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Hydrogen</name>
+    <pv_name>SGX:BLD1:H2</pv_name>
+    <x>330</x>
+    <y>175</y>
+    <width>250</width>
+    <height>35</height>
+    <precision>2</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Voltage Label</name>
+    <text>Supply Voltage (V)</text>
+    <x>40</x>
+    <y>250</y>
+    <width>250</width>
+    <height>35</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Voltage</name>
+    <pv_name>SGX:BLD1:VOLTAGE</pv_name>
+    <x>330</x>
+    <y>250</y>
+    <width>250</width>
+    <height>35</height>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Humidity Label</name>
+    <text>Humidity (%)</text>
+    <x>40</x>
+    <y>325</y>
+    <width>250</width>
+    <height>35</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Humidity</name>
+    <pv_name>SGX:BLD1:HUMIDITY</pv_name>
+    <x>330</x>
+    <y>325</y>
+    <width>250</width>
+    <height>35</height>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Roll Counter Label</name>
+    <text>CAN Roll Counter</text>
+    <x>40</x>
+    <y>400</y>
+    <width>250</width>
+    <height>35</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Roll Counter</name>
+    <pv_name>SGX:BLD1:ROLLCOUNT</pv_name>
+    <x>330</x>
+    <y>400</y>
+    <width>250</width>
+    <height>35</height>
+  </widget>
+</display>
