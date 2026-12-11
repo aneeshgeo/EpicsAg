@@ -1,0 +1,51 @@
+$ cat
+# EPICS build output
+O.*
+O.Common/
+O.linux-x86_64/
+bin/
+lib/
+dbd/
+*.o
+*.a
+*.so
+*.so.*
+
+# Generated build files
+*.d
+*.dep
+*.cmd
+
+# Temporary and backup files
+*~
+*.tmp
+*.bak
+*.orig
+*.swp
+*.swo
+*.save
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# IDE and editor
+.idea/
+.vscode/
+*.code-workspace
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+id_ed25519*
+[Command and output copied to clipboard]
