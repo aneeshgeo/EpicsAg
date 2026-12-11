@@ -1,0 +1,1150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>AVL733_ChldScreenManualOps</name>
+  <width>2000</width>
+  <height>2000</height>
+  <background_color>
+    <color name="Grid" red="128" green="128" blue="128">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>Manual Operating Sequences</text>
+    <x>232</x>
+    <y>20</y>
+    <width>600</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="24.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>StateLabel</name>
+    <text>Operating State</text>
+    <x>27</x>
+    <y>155</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>OperatingState</name>
+    <pv_name>AVL733:STATE</pv_name>
+    <x>282</x>
+    <y>155</y>
+    <width>300</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>GetState</name>
+    <actions>
+      <action type="write_pv">
+        <description>Refresh State</description>
+        <pv_name>AVL733:STATE.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Refresh State</text>
+    <x>682</x>
+    <y>152</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ErrorLabel</name>
+    <text>Instrument Error</text>
+    <x>27</x>
+    <y>195</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>InstrumentError</name>
+    <pv_name>AVL733:ERROR</pv_name>
+    <x>282</x>
+    <y>195</y>
+    <width>300</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>GetError</name>
+    <actions>
+      <action type="write_pv">
+        <description>Refresh Error</description>
+        <pv_name>AVL733:ERROR.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Refresh Error</text>
+    <x>682</x>
+    <y>192</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>RemoteButton</name>
+    <actions>
+      <action type="write_pv">
+        <description>Set Remote Mode</description>
+        <pv_name>AVL733:REMOTE:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Set Remote Mode</text>
+    <x>27</x>
+    <y>240</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>MeasuringButton</name>
+    <actions>
+      <action type="write_pv">
+        <description>Set Measuring Mode</description>
+        <pv_name>AVL733:MEASURING:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Set Measuring Mode</text>
+    <x>417</x>
+    <y>240</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>LiveSection</name>
+    <text>LIVE MEASUREMENTS</text>
+    <x>17</x>
+    <y>310</y>
+    <width>350</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>AMESLabel</name>
+    <text>Instantaneous Rate (kg/h)</text>
+    <x>27</x>
+    <y>350</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>AMESValue</name>
+    <pv_name>AVL733:AMES</pv_name>
+    <x>282</x>
+    <y>350</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>3</precision>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>AMESMarker</name>
+    <pv_name>AVL733:AMES:MARKER</pv_name>
+    <x>452</x>
+    <y>350</y>
+    <width>130</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>GetAMES</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read AMES</description>
+        <pv_name>AVL733:AMES.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read AMES</text>
+    <x>682</x>
+    <y>347</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>FillingLevelLabel</name>
+    <text>Filling Level (g)</text>
+    <x>27</x>
+    <y>390</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FillingLevel</name>
+    <pv_name>AVL733:AWRT:LEVEL</pv_name>
+    <x>282</x>
+    <y>390</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>2</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>FillingRateLabel</name>
+    <text>Filling Rate (kg/h)</text>
+    <x>27</x>
+    <y>430</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>FillingRate</name>
+    <pv_name>AVL733:AWRT:RATE</pv_name>
+    <x>282</x>
+    <y>430</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>3</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>AWRTNumberLabel</name>
+    <text>Measurement Number</text>
+    <x>27</x>
+    <y>470</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>AWRTNumber</name>
+    <pv_name>AVL733:AWRT:NUMBER:RAW</pv_name>
+    <x>282</x>
+    <y>470</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>AWRTConsumptionLabel</name>
+    <text>Consumption (g)</text>
+    <x>452</x>
+    <y>390</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>AWRTConsumption</name>
+    <pv_name>AVL733:AWRT:CONSUMPTION:RAW</pv_name>
+    <x>662</x>
+    <y>390</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>AWRTTimeLabel</name>
+    <text>Measurement Time (s)</text>
+    <x>452</x>
+    <y>430</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>AWRTTime</name>
+    <pv_name>AVL733:AWRT:TIME:RAW</pv_name>
+    <x>662</x>
+    <y>430</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>GetAWRT</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read AWRT Values</description>
+        <pv_name>AVL733:AWRT:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read AWRT Values</text>
+    <x>682</x>
+    <y>467</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>IntervalSection</name>
+    <text>INTERVAL MEASUREMENT</text>
+    <x>17</x>
+    <y>575</y>
+    <width>350</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>StartInterval</name>
+    <actions>
+      <action type="write_pv">
+        <description>Start Interval</description>
+        <pv_name>AVL733:INTERVAL:START:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Start Interval</text>
+    <x>27</x>
+    <y>615</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>StopInterval</name>
+    <actions>
+      <action type="write_pv">
+        <description>Stop Interval</description>
+        <pv_name>AVL733:INTERVAL:STOP:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Stop Interval</text>
+    <x>207</x>
+    <y>615</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>IntervalRateLabel</name>
+    <text>Interval Rate (kg/h)</text>
+    <x>27</x>
+    <y>665</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>IntervalRate</name>
+    <pv_name>AVL733:INTERVAL:MEASUREMENT:RATE</pv_name>
+    <x>282</x>
+    <y>665</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>3</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>IntervalTimeLabel</name>
+    <text>Interval Time (s)</text>
+    <x>452</x>
+    <y>665</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>IntervalTime</name>
+    <pv_name>AVL733:INTERVAL:MEASUREMENT:TIME</pv_name>
+    <x>662</x>
+    <y>665</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>IntervalConsumptionLabel</name>
+    <text>Interval Consumption (g)</text>
+    <x>27</x>
+    <y>705</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>IntervalConsumption</name>
+    <pv_name>AVL733:INTERVAL:MEASUREMENT:CONSUMPTION</pv_name>
+    <x>282</x>
+    <y>705</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>2</precision>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadInterval</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read AIMW</description>
+        <pv_name>AVL733:INTERVAL:MEASUREMENT:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read AIMW</text>
+    <x>682</x>
+    <y>702</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>TotalSection</name>
+    <text>TOTAL INTERVAL</text>
+    <x>17</x>
+    <y>755</y>
+    <width>300</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>TotalRateLabel</name>
+    <text>Total Rate (kg/h)</text>
+    <x>27</x>
+    <y>795</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TotalRate</name>
+    <pv_name>AVL733:INTERVAL:TOTAL:RATE</pv_name>
+    <x>282</x>
+    <y>795</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>3</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>TotalTimeLabel</name>
+    <text>Total Time (s)</text>
+    <x>452</x>
+    <y>795</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TotalTime</name>
+    <pv_name>AVL733:INTERVAL:TOTAL:TIME</pv_name>
+    <x>662</x>
+    <y>795</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>TotalConsumptionLabel</name>
+    <text>Total Consumption (g)</text>
+    <x>27</x>
+    <y>835</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TotalConsumption</name>
+    <pv_name>AVL733:INTERVAL:TOTAL:CONSUMPTION</pv_name>
+    <x>282</x>
+    <y>835</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>2</precision>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadTotal</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read AIMG</description>
+        <pv_name>AVL733:INTERVAL:TOTAL:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read AIMG</text>
+    <x>682</x>
+    <y>832</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultSection</name>
+    <text>LAST MEASUREMENT RESULT</text>
+    <x>17</x>
+    <y>895</y>
+    <width>400</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultNumberLabel</name>
+    <text>Result Number</text>
+    <x>27</x>
+    <y>935</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ResultNumber</name>
+    <pv_name>AVL733:RESULT:NUMBER</pv_name>
+    <x>282</x>
+    <y>935</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultRateLabel</name>
+    <text>Result Rate (kg/h)</text>
+    <x>452</x>
+    <y>935</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ResultRate</name>
+    <pv_name>AVL733:RESULT:RATE</pv_name>
+    <x>662</x>
+    <y>935</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>3</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultTimeLabel</name>
+    <text>Result Time (s)</text>
+    <x>27</x>
+    <y>975</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ResultTime</name>
+    <pv_name>AVL733:RESULT:TIME</pv_name>
+    <x>282</x>
+    <y>975</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultConsumptionLabel</name>
+    <text>Result Consumption (g)</text>
+    <x>452</x>
+    <y>975</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ResultConsumption</name>
+    <pv_name>AVL733:RESULT:CONSUMPTION</pv_name>
+    <x>662</x>
+    <y>975</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>2</precision>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadResult</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read AERG Result</description>
+        <pv_name>AVL733:RESULT:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read AERG Result</text>
+    <x>682</x>
+    <y>1015</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERSection</name>
+    <text>ASER MEASUREMENT DETAILS</text>
+    <x>17</x>
+    <y>1304</y>
+    <width>450</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadASER</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read ASER Service Data</description>
+        <pv_name>AVL733:ASER:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read ASER</text>
+    <x>682</x>
+    <y>1304</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERStatusLabel</name>
+    <text>Response Status</text>
+    <x>27</x>
+    <y>1354</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERStatusValue</name>
+    <pv_name>AVL733:ASER:STATUS</pv_name>
+    <x>282</x>
+    <y>1354</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERMeterLabel</name>
+    <text>Meter Identification</text>
+    <x>452</x>
+    <y>1354</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERMeterValue</name>
+    <pv_name>AVL733:ASER:METER</pv_name>
+    <x>722</x>
+    <y>1354</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERFunctionLabel</name>
+    <text>Function Identification</text>
+    <x>27</x>
+    <y>1394</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERFunctionValue</name>
+    <pv_name>AVL733:ASER:FUNCTION</pv_name>
+    <x>282</x>
+    <y>1394</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERLevelLabel</name>
+    <text>Filling Level (g)</text>
+    <x>452</x>
+    <y>1394</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERLevelValue</name>
+    <pv_name>AVL733:ASER:LEVEL</pv_name>
+    <x>722</x>
+    <y>1394</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERRateLabel</name>
+    <text>Instantaneous Rate (kg/h)</text>
+    <x>27</x>
+    <y>1434</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERRateValue</name>
+    <pv_name>AVL733:ASER:RATE</pv_name>
+    <x>282</x>
+    <y>1434</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERNumberLabel</name>
+    <text>Measurement Number</text>
+    <x>452</x>
+    <y>1434</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERNumberValue</name>
+    <pv_name>AVL733:ASER:NUMBER</pv_name>
+    <x>722</x>
+    <y>1434</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERConsumptionLabel</name>
+    <text>Consumption (g)</text>
+    <x>27</x>
+    <y>1474</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERConsumptionValue</name>
+    <pv_name>AVL733:ASER:CONSUMPTION</pv_name>
+    <x>282</x>
+    <y>1474</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERTimeLabel</name>
+    <text>Averaging Time (s)</text>
+    <x>452</x>
+    <y>1474</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERTimeValue</name>
+    <pv_name>AVL733:ASER:TIME</pv_name>
+    <x>722</x>
+    <y>1474</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERSensorLabel</name>
+    <text>Sensor Signal (V)</text>
+    <x>27</x>
+    <y>1514</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERSensorValue</name>
+    <pv_name>AVL733:ASER:SENSOR</pv_name>
+    <x>282</x>
+    <y>1514</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERTemperatureLabel</name>
+    <text>Temperature (C)</text>
+    <x>452</x>
+    <y>1514</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERTemperatureValue</name>
+    <pv_name>AVL733:ASER:TEMPERATURE</pv_name>
+    <x>722</x>
+    <y>1514</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERVoltageLabel</name>
+    <text>Supply Voltage (V)</text>
+    <x>27</x>
+    <y>1554</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERVoltageValue</name>
+    <pv_name>AVL733:ASER:VOLTAGE</pv_name>
+    <x>282</x>
+    <y>1554</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>PreselectedSection</name>
+    <text>PRESELECTED-TIME MEASUREMENT &amp; RESULTS</text>
+    <x>17</x>
+    <y>1594</y>
+    <width>700</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>StartPreselectedMeasurement</name>
+    <actions>
+      <action type="write_pv">
+        <description>Start Preselected-Time Measurement</description>
+        <pv_name>AVL733:PRESELECTED:TIME:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Start Preselected Measurement</text>
+    <x>27</x>
+    <y>1634</y>
+    <width>250</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadABEWResults</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read ABEW Results</description>
+        <pv_name>AVL733:ABEW:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read ABEW Results</text>
+    <x>312</x>
+    <y>1634</y>
+    <width>200</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWCountLabel</name>
+    <text>Measurement Count</text>
+    <x>27</x>
+    <y>1684</y>
+    <width>250</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWCountValue</name>
+    <pv_name>AVL733:ABEW:COUNT</pv_name>
+    <x>282</x>
+    <y>1684</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWMeanLabel</name>
+    <text>Mean Rate (kg/h)</text>
+    <x>452</x>
+    <y>1684</y>
+    <width>260</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWMeanValue</name>
+    <pv_name>AVL733:ABEW:MEAN</pv_name>
+    <x>722</x>
+    <y>1684</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWMaxLabel</name>
+    <text>Maximum Rate (kg/h)</text>
+    <x>27</x>
+    <y>1724</y>
+    <width>250</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWMaxValue</name>
+    <pv_name>AVL733:ABEW:MAX</pv_name>
+    <x>282</x>
+    <y>1724</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWMinLabel</name>
+    <text>Minimum Rate (kg/h)</text>
+    <x>452</x>
+    <y>1724</y>
+    <width>260</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWMinValue</name>
+    <pv_name>AVL733:ABEW:MIN</pv_name>
+    <x>722</x>
+    <y>1724</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWSigmaLabel</name>
+    <text>Standard Deviation (kg/h)</text>
+    <x>27</x>
+    <y>1764</y>
+    <width>250</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWSigmaValue</name>
+    <pv_name>AVL733:ABEW:SIGMA</pv_name>
+    <x>282</x>
+    <y>1764</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>MeasurementModeNote</name>
+    <text>Measurement mode is determined by the instrument operating state.</text>
+    <x>282</x>
+    <y>188</y>
+    <width>550</width>
+    <height>24</height>
+    <font>
+      <font family="Liberation Sans" style="ITALIC" size="11.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>SetStandbyMode</name>
+    <actions>
+      <action type="write_pv">
+        <description>Activate Standby Mode - aborts current procedure</description>
+        <pv_name>AVL733:STANDBY:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Set Standby Mode</text>
+    <x>207</x>
+    <y>240</y>
+    <width>183</width>
+    <height>38</height>
+    <tooltip>Activates Standby Mode and aborts any ongoing procedure.</tooltip>
+  </widget>
+</display>

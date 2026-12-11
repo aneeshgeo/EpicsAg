@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>AVL733_ChldScreenSendReceiveManually</name>
+  <width>500</width>
+  <height>350</height>
+  <background_color>
+    <color name="Grid" red="128" green="128" blue="128">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>Command Terminal</text>
+    <x>160</x>
+    <y>10</y>
+    <width>268</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="24.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>StateLabel</name>
+    <text>Send and Receive AK command and Response Manually</text>
+    <x>80</x>
+    <y>42</y>
+    <width>443</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="ITALIC" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>BtnSendCmd</name>
+    <actions execute_as_one="true">
+      <action type="write_pv">
+        <description>Clear RX </description>
+        <pv_name>AVL733:USERCMD:RESPONSE</pv_name>
+        <value></value>
+      </action>
+      <action type="write_pv">
+        <description>Set Setting Values</description>
+        <pv_name>AVL733:USERCMD:SEND.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Send Command</text>
+    <x>180</x>
+    <y>173</y>
+    <width>120</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>CMDTXT</name>
+    <pv_name>AVL733:USERCMD:COMMAND</pv_name>
+    <x>62</x>
+    <y>120</y>
+    <width>378</width>
+    <height>40</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <format>6</format>
+    <precision>0</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>FillingLevelLabel_1</name>
+    <text>Command</text>
+    <x>62</x>
+    <y>100</y>
+    <width>320</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry</name>
+    <pv_name>AVL733:USERCMD:RESPONSE</pv_name>
+    <x>50</x>
+    <y>240</y>
+    <width>380</width>
+    <height>96</height>
+    <format>6</format>
+    <multi_line>true</multi_line>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>FillingLevelLabel_2</name>
+    <text>Response</text>
+    <x>50</x>
+    <y>220</y>
+    <width>80</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>LED</name>
+    <pv_name>AVL733:USERCMD:SEND.SEVR</pv_name>
+    <x>410</x>
+    <y>163</y>
+    <width>30</width>
+    <off_color>
+      <color name="OK" red="0" green="255" blue="0">
+      </color>
+    </off_color>
+    <on_color>
+      <color name="STOP" red="255" green="0" blue="0">
+      </color>
+    </on_color>
+    <line_color>
+      <color red="255" green="255" blue="0" alpha="144">
+      </color>
+    </line_color>
+  </widget>
+</display>

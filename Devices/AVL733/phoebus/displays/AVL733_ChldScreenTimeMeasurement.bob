@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>AVL733_ChldScreenTimeMeasurement</name>
+  <width>750</width>
+  <height>700</height>
+  <background_color>
+    <color name="Grid" red="128" green="128" blue="128">
+    </color>
+  </background_color>
+  <widget type="action_button" version="3.0.0">
+    <name>StartPreselectedMeasurement</name>
+    <actions>
+      <action type="write_pv">
+        <description>Start Preselected-Time Measurement</description>
+        <pv_name>AVL733:PRESELECTED:TIME:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Start Preselected Measurement</text>
+    <x>20</x>
+    <y>85</y>
+    <width>250</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadABEWResults</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read ABEW Results</description>
+        <pv_name>AVL733:ABEW:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read ABEW Results</text>
+    <x>495</x>
+    <y>242</y>
+    <width>150</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWCountLabel</name>
+    <text>Measurement Count</text>
+    <x>20</x>
+    <y>149</y>
+    <width>250</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWCountValue</name>
+    <pv_name>AVL733:ABEW:COUNT</pv_name>
+    <x>190</x>
+    <y>149</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWMeanLabel</name>
+    <text>Mean Rate (kg/h)</text>
+    <x>360</x>
+    <y>149</y>
+    <width>260</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWMeanValue</name>
+    <pv_name>AVL733:ABEW:MEAN</pv_name>
+    <x>495</x>
+    <y>149</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWMaxLabel</name>
+    <text>Maximum Rate (kg/h)</text>
+    <x>20</x>
+    <y>189</y>
+    <width>250</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWMaxValue</name>
+    <pv_name>AVL733:ABEW:MAX</pv_name>
+    <x>190</x>
+    <y>189</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWMinLabel</name>
+    <text>Minimum Rate (kg/h)</text>
+    <x>360</x>
+    <y>189</y>
+    <width>260</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWMinValue</name>
+    <pv_name>AVL733:ABEW:MIN</pv_name>
+    <x>495</x>
+    <y>189</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ABEWSigmaLabel</name>
+    <text>Standard Deviation (kg/h)</text>
+    <x>20</x>
+    <y>229</y>
+    <width>250</width>
+    <height>32</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ABEWSigmaValue</name>
+    <pv_name>AVL733:ABEW:SIGMA</pv_name>
+    <x>190</x>
+    <y>229</y>
+    <width>150</width>
+    <height>32</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Title_1</name>
+    <text>PRESELECTED-TIME MEASUREMENT</text>
+    <x>160</x>
+    <y>30</y>
+    <width>438</width>
+    <height>27</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="24.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+    <auto_size>true</auto_size>
+  </widget>
+</display>

@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>AVL733_ChldScreenService</name>
+  <width>1000</width>
+  <height>500</height>
+  <background_color>
+    <color name="Grid" red="128" green="128" blue="128">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>Services</text>
+    <x>232</x>
+    <y>20</y>
+    <width>200</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="24.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>StateLabel</name>
+    <text>*Aser, Remove irrevalant fields</text>
+    <x>17</x>
+    <y>52</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="ITALIC" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERSection</name>
+    <text>ASER MEASUREMENT DETAILS</text>
+    <x>17</x>
+    <y>100</y>
+    <width>450</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadASER</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read ASER Service Data</description>
+        <pv_name>AVL733:ASER:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read ASER</text>
+    <x>682</x>
+    <y>100</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERStatusLabel</name>
+    <text>Response Status</text>
+    <x>27</x>
+    <y>150</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERStatusValue</name>
+    <pv_name>AVL733:ASER:STATUS</pv_name>
+    <x>282</x>
+    <y>150</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERMeterLabel</name>
+    <text>Meter Identification</text>
+    <x>452</x>
+    <y>150</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERMeterValue</name>
+    <pv_name>AVL733:ASER:METER</pv_name>
+    <x>722</x>
+    <y>150</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERFunctionLabel</name>
+    <text>Function Identification</text>
+    <x>27</x>
+    <y>190</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERFunctionValue</name>
+    <pv_name>AVL733:ASER:FUNCTION</pv_name>
+    <x>282</x>
+    <y>190</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERLevelLabel</name>
+    <text>Filling Level (g)</text>
+    <x>452</x>
+    <y>190</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERLevelValue</name>
+    <pv_name>AVL733:ASER:LEVEL</pv_name>
+    <x>722</x>
+    <y>190</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERRateLabel</name>
+    <text>Instantaneous Rate (kg/h)</text>
+    <x>27</x>
+    <y>230</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERRateValue</name>
+    <pv_name>AVL733:ASER:RATE</pv_name>
+    <x>282</x>
+    <y>230</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERNumberLabel</name>
+    <text>Measurement Number</text>
+    <x>452</x>
+    <y>230</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERNumberValue</name>
+    <pv_name>AVL733:ASER:NUMBER</pv_name>
+    <x>722</x>
+    <y>230</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERConsumptionLabel</name>
+    <text>Consumption (g)</text>
+    <x>27</x>
+    <y>270</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERConsumptionValue</name>
+    <pv_name>AVL733:ASER:CONSUMPTION</pv_name>
+    <x>282</x>
+    <y>270</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERTimeLabel</name>
+    <text>Averaging Time (s)</text>
+    <x>452</x>
+    <y>270</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERTimeValue</name>
+    <pv_name>AVL733:ASER:TIME</pv_name>
+    <x>722</x>
+    <y>270</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERSensorLabel</name>
+    <text>Sensor Signal (V)</text>
+    <x>27</x>
+    <y>310</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERSensorValue</name>
+    <pv_name>AVL733:ASER:SENSOR</pv_name>
+    <x>282</x>
+    <y>310</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ASERTemperatureLabel</name>
+    <text>Temperature (C)</text>
+    <x>452</x>
+    <y>310</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ASERTemperatureValue</name>
+    <pv_name>AVL733:ASER:TEMPERATURE</pv_name>
+    <x>722</x>
+    <y>310</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+</display>

@@ -1,20 +1,27 @@
 $ cat
-# EPICS build output
-O.*
-O.Common/
-O.linux-x86_64/
-bin/
-lib/
-dbd/
+# EPICS generated build directories
+**/O.*/
+**/O.Common/
+
+# EPICS generated binaries and libraries
+/Devices/*/bin/
+/Devices/*/lib/
+
+# Compiled files
 *.o
 *.a
 *.so
 *.so.*
-
-# Generated build files
 *.d
 *.dep
-*.cmd
+
+# Runtime logs
+*.log
+**/logs/
+
+# Generated IOC environment files
+/Devices/*/iocBoot/*/envPaths
+**/.iocsh_history
 
 # Temporary and backup files
 *~
@@ -24,7 +31,7 @@ dbd/
 *.swp
 *.swo
 *.save
-*.log
+*.before_*
 
 # Python
 __pycache__/
@@ -49,3 +56,14 @@ Thumbs.db
 *.key
 id_ed25519*
 [Command and output copied to clipboard]
+
+$ printf %s\n /Devices/AVL733/dbd/avl733.dbd
+/Devices/AVL733/dbd/avl733.dbdn
+[Command and output copied to clipboard]
+/Devices/AVL733/dbd/avl733.dbd
+$ printf %s\n /Devices/AVL733/db/avl733.db
+/Devices/AVL733/db/avl733.dbn
+[Command and output copied to clipboard]
+/Devices/AVL733/db/avl733.db
+/Devices/AVL733/db/avl733.db
+/Devices/AVL733/db/avl733.db

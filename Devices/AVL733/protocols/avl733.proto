@@ -1,0 +1,142 @@
+ReplyTimeout = 2000;
+ReadTimeout = 200;
+OutTerminator = ETX;
+InTerminator = ETX;
+
+getId {
+    ExtraInput = Ignore;
+    out STX " AKEN";
+    in STX " AKEN %*d %#s";
+}
+getState {
+    ExtraInput = Ignore;
+    out STX " ASTZ";
+    in STX " ASTZ %*d %#s";
+}
+
+getStateDetails {
+    ExtraInput = Ignore;
+    out STX " ASTZ";
+    in STX " ASTZ %*d %(\$1:STATE:CONTROL:INDEX.VAL){SREM|SMAN} %(\$1:STATE:MEASUREMENT:INDEX.VAL){SMES|STBY|SINT|SMZV|SMGV|SATK|SKCH|SRES} %(\$1:STATE:FILLING_VALVE:INDEX.VAL){SAVZ|SAVA} %(\$1:STATE:BYPASS_VALVE:INDEX.VAL){SBVZ|SBVA}";
+}
+
+getError {
+    ExtraInput = Ignore;
+    out STX " ASTF";
+    in STX " ASTF %s";
+}
+
+getErrorCode {
+    ExtraInput = Ignore;
+    out STX " ASTF";
+    in STX " ASTF %d";
+}
+setRemote {
+    ExtraInput = Ignore;
+    out STX " SREM";
+    in STX " SREM %d";
+}
+
+setManual {
+    ExtraInput = Ignore;
+    out STX " SMAN";
+    in STX " SMAN %d";
+}
+
+setMeasuringMode {
+    ExtraInput = Ignore;
+    out STX " SMES";
+    in STX " SMES %d";
+}
+
+setStandbyMode {
+    ExtraInput = Ignore;
+    out STX " STBY";
+    in STX " STBY %d";
+}
+getAMES {
+    ExtraInput = Ignore;
+    out STX " AMES";
+    in STX " AMES %*d %(AVL733:AMES:MARKER.VAL)#{#=1|=0}%f";
+}
+
+getAMESRaw {
+    ExtraInput = Ignore;
+    out STX " AMES";
+    in STX " AMES %*d %#s";
+}
+getAMPA {
+    ExtraInput = Ignore;
+    out STX " AMPA";
+    in STX " AMPA %d %(\$1:PARAM:COUNT:RBV)d %(\$1:PARAM:TIME:RBV)f %(\$1:PARAM:WEIGHT:RBV)d";
+}
+setEMPA {
+    ExtraInput = Ignore;
+    out STX " EMPA " "%(\$1:PARAM:COUNT:SP)d " "%(\$1:PARAM:TIME:SP).1f " "%(\$1:PARAM:WEIGHT:SP)d";
+    in STX " EMPA %d";
+}
+startIntervalMeasurement {
+    ExtraInput = Ignore;
+    out STX " SINT";
+    in STX " SINT %d";
+}
+
+stopIntervalMeasurement {
+    ExtraInput = Ignore;
+    out STX " SMIS";
+    in STX " SMIS %d";
+}
+getIntervalMeasurement {
+    ExtraInput = Ignore;
+    out STX " AIMW";
+    in STX " AIMW %d %(\$1:INTERVAL:MEASUREMENT:RATE)f %(\$1:INTERVAL:MEASUREMENT:TIME)f %(\$1:INTERVAL:MEASUREMENT:CONSUMPTION)f";
+}
+getTotalIntervalMeasurement {
+    ExtraInput = Ignore;
+    out STX " AIMG";
+    in STX " AIMG %d %(\$1:INTERVAL:TOTAL:RATE)f %(\$1:INTERVAL:TOTAL:TIME)f %(\$1:INTERVAL:TOTAL:CONSUMPTION)f";
+}
+getMeasurementResult {
+    ExtraInput = Ignore;
+    out STX " AERG";
+    in STX " AERG %d %(\$1:RESULT:NUMBER)d %(\$1:RESULT:RATE)f %(\$1:RESULT:TIME)f %(\$1:RESULT:CONSUMPTION)f";
+}
+getAWRTRaw {
+    ExtraInput = Ignore;
+    out STX " AWRT";
+    in STX " AWRT %*d %#s";
+}
+getAWRT {
+    ExtraInput = Ignore;
+    out STX " AWRT";
+    in STX " AWRT %d %(\$1:AWRT:LEVEL)f %(\$1:AWRT:RATE)f %(\$1:AWRT:NUMBER:RAW)s %(\$1:AWRT:CONSUMPTION:RAW)s %(\$1:AWRT:TIME:RAW)s";
+}
+getASERRaw {
+    ExtraInput = Ignore;
+    out STX " ASER K0";
+    in STX " ASER %#s";
+}
+getASER {
+    ExtraInput = Ignore;
+    out STX " ASER K0";
+    in STX " ASER %(\$1:ASER:STATUS)d %(\$1:ASER:METER)s %(\$1:ASER:FUNCTION)s %(\$1:ASER:LEVEL)f %(\$1:ASER:RATE)s %(\$1:ASER:NUMBER)s %(\$1:ASER:CONSUMPTION)s %(\$1:ASER:TIME)s %(\$1:ASER:SENSOR)s %(\$1:ASER:TEMPERATURE)s %(\$1:ASER:VOLTAGE)s";
+}
+
+getABEW {
+    ExtraInput = Ignore;
+    out STX " ABEW K0";
+    in STX " ABEW %d %(\$1:ABEW:COUNT)s %(\$1:ABEW:MEAN)s %(\$1:ABEW:MAX)s %(\$1:ABEW:MIN)s %(\$1:ABEW:SIGMA)s";
+}
+
+startPreselectedTimeMeasurement {
+    ExtraInput = Ignore;
+    out STX " SMZV K0";
+    in STX " SMZV %d";
+}
+
+# User-entered manual command
+manualCommand {
+    ExtraInput = Ignore;
+    out STX " " "%s";
+    in STX "%(\$1:USERCMD:RESPONSE)#s";
+}

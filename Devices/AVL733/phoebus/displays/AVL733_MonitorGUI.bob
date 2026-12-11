@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>AVL733 Fuel Balance Monitor</name>
+  <width>1600</width>
+  <height>1200</height>
+  <background_color>
+    <color name="Grid" red="128" green="128" blue="128">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title_1</name>
+    <text>AVL 733S FUEL BALANCE MONITOR</text>
+    <x>220</x>
+    <y>40</y>
+    <width>600</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="24.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>DeviceID_1</name>
+    <pv_name>AVL733:ID</pv_name>
+    <x>668</x>
+    <y>40</y>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Attention" red="255" green="160" blue="0">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="240" green="240" blue="240" alpha="0">
+      </color>
+    </background_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Status Panel</name>
+    <x>40</x>
+    <y>85</y>
+    <width>870</width>
+    <height>74</height>
+    <style>2</style>
+    <foreground_color>
+      <color name="MINOR" red="255" green="128" blue="0">
+      </color>
+    </foreground_color>
+    <line_color>
+      <color name="MINOR" red="255" green="128" blue="0">
+      </color>
+    </line_color>
+    <background_color>
+      <color name="MINOR" red="255" green="128" blue="0">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>LblUserMode_2</name>
+      <text>Device Status</text>
+      <x>158</x>
+      <y>9</y>
+      <width>130</width>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="16.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color name="Header_ForeGround" red="255" green="255" blue="255">
+        </color>
+      </foreground_color>
+      <background_color>
+        <color name="Text" red="0" green="0" blue="0">
+        </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>LblUserMode_4</name>
+      <text>Bypass Valve</text>
+      <x>515</x>
+      <y>9</y>
+      <width>130</width>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="16.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color name="Header_ForeGround" red="255" green="255" blue="255">
+        </color>
+      </foreground_color>
+      <background_color>
+        <color name="Text" red="0" green="0" blue="0">
+        </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>LblUserMode_5</name>
+      <text>Error</text>
+      <x>691</x>
+      <y>9</y>
+      <width>130</width>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="16.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color name="Header_ForeGround" red="255" green="255" blue="255">
+        </color>
+      </foreground_color>
+      <background_color>
+        <color name="Text" red="0" green="0" blue="0">
+        </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+    </widget>
+    <widget type="group" version="3.0.0">
+      <name>GrpStatusBG</name>
+      <y>37</y>
+      <width>869</width>
+      <height>35</height>
+      <style>2</style>
+      <foreground_color>
+        <color name="OK" red="0" green="255" blue="0">
+        </color>
+      </foreground_color>
+      <line_color>
+        <color name="MINOR" red="255" green="128" blue="0">
+        </color>
+      </line_color>
+      <background_color>
+        <color name="Text" red="0" green="0" blue="0">
+        </color>
+      </background_color>
+      <widget type="group" version="3.0.0">
+        <name>Group</name>
+        <x>20</x>
+        <width>774</width>
+        <height>32</height>
+        <style>3</style>
+        <transparent>true</transparent>
+        <widget type="textupdate" version="2.0.0">
+          <name>DeviceIDStrate</name>
+          <pv_name>AVL733:STATE:CONTROL</pv_name>
+          <height>32</height>
+          <font>
+            <font family="Liberation Sans" style="BOLD" size="14.0">
+            </font>
+          </font>
+          <foreground_color>
+            <color name="OK" red="0" green="255" blue="0">
+            </color>
+          </foreground_color>
+          <background_color>
+            <color red="240" green="240" blue="240" alpha="0">
+            </color>
+          </background_color>
+          <vertical_alignment>1</vertical_alignment>
+        </widget>
+        <widget type="textupdate" version="2.0.0">
+          <name>DeviceIDStrate</name>
+          <pv_name>AVL733:STATE:MEASUREMENT</pv_name>
+          <x>148</x>
+          <width>172</width>
+          <height>32</height>
+          <font>
+            <font family="Liberation Sans" style="BOLD" size="14.0">
+            </font>
+          </font>
+          <foreground_color>
+            <color name="OK" red="0" green="255" blue="0">
+            </color>
+          </foreground_color>
+          <background_color>
+            <color red="240" green="240" blue="240" alpha="0">
+            </color>
+          </background_color>
+          <vertical_alignment>1</vertical_alignment>
+        </widget>
+        <widget type="textupdate" version="2.0.0">
+          <name>DeviceIDStrate</name>
+          <pv_name>AVL733:STATE:FILLING_VALVE</pv_name>
+          <x>335</x>
+          <height>32</height>
+          <font>
+            <font family="Liberation Sans" style="BOLD" size="14.0">
+            </font>
+          </font>
+          <foreground_color>
+            <color name="OK" red="0" green="255" blue="0">
+            </color>
+          </foreground_color>
+          <background_color>
+            <color red="240" green="240" blue="240" alpha="0">
+            </color>
+          </background_color>
+          <vertical_alignment>1</vertical_alignment>
+        </widget>
+      </widget>
+      <widget type="textupdate" version="2.0.0">
+        <name>DeviceIDStrate</name>
+        <pv_name>AVL733:ERROR:MESSAGE</pv_name>
+        <x>668</x>
+        <width>174</width>
+        <height>32</height>
+        <font>
+          <font family="Liberation Sans" style="BOLD" size="14.0">
+          </font>
+        </font>
+        <foreground_color>
+          <color name="OK" red="0" green="255" blue="0">
+          </color>
+        </foreground_color>
+        <background_color>
+          <color red="240" green="240" blue="240" alpha="0">
+          </color>
+        </background_color>
+        <horizontal_alignment>1</horizontal_alignment>
+        <vertical_alignment>1</vertical_alignment>
+      </widget>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>LblUserMode_3</name>
+      <text>Filling-up Valve</text>
+      <x>349</x>
+      <y>9</y>
+      <width>130</width>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="16.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color name="Header_ForeGround" red="255" green="255" blue="255">
+        </color>
+      </foreground_color>
+      <background_color>
+        <color name="Text" red="0" green="0" blue="0">
+        </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>LblUserMode_7</name>
+      <text>Device Mode</text>
+      <x>5</x>
+      <y>9</y>
+      <width>130</width>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="16.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color name="Header_ForeGround" red="255" green="255" blue="255">
+        </color>
+      </foreground_color>
+      <background_color>
+        <color name="Text" red="0" green="0" blue="0">
+        </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>DeviceID_6</name>
+      <pv_name>AVL733:STATE:BYPASS_VALVE</pv_name>
+      <x>527</x>
+      <y>38</y>
+      <height>32</height>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="14.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color name="OK" red="0" green="255" blue="0">
+        </color>
+      </foreground_color>
+      <background_color>
+        <color red="240" green="240" blue="240" alpha="0">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>LblConnectionWarning_1</name>
+    <text>WARNING: DEVICE OFFLINE</text>
+    <x>120</x>
+    <y>291</y>
+    <width>221</width>
+    <height>19</height>
+    <visible>false</visible>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="MAJOR" red="255" green="0" blue="0">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color name="Text" red="0" green="0" blue="0">
+      </color>
+    </background_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <auto_size>true</auto_size>
+    <rules>
+      <rule name="RuleWarningText" prop_id="visible" out_exp="false">
+        <exp bool_exp="pv0 == 0">
+          <value>true</value>
+        </exp>
+        <pv_name>AVL733:DEVICE:ONLINE</pv_name>
+      </rule>
+    </rules>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Group</name>
+    <x>40</x>
+    <y>162</y>
+    <width>870</width>
+    <height>35</height>
+    <style>3</style>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>LblConnectionWarning</name>
+      <text>WARNING: DEVICE OFFLINE</text>
+      <x>298</x>
+      <y>9</y>
+      <width>221</width>
+      <height>19</height>
+      <visible>false</visible>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="16.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color name="MAJOR" red="255" green="0" blue="0">
+        </color>
+      </foreground_color>
+      <background_color>
+        <color name="Text" red="0" green="0" blue="0">
+        </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <auto_size>true</auto_size>
+      <rules>
+        <rule name="RuleWarningText" prop_id="visible" out_exp="false">
+          <exp bool_exp="pv0 == 0">
+            <value>true</value>
+          </exp>
+          <pv_name>AVL733:DEVICE:ONLINE</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>OperatingState_1</name>
+      <pv_name>AVL733:STATE</pv_name>
+      <x>131</x>
+      <y>1</y>
+      <width>276</width>
+      <height>32</height>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="14.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color name="Attention" red="255" green="160" blue="0">
+        </color>
+      </foreground_color>
+      <background_color>
+        <color red="240" green="240" blue="240" alpha="0">
+        </color>
+      </background_color>
+      <vertical_alignment>1</vertical_alignment>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>Text Update_7</name>
+      <pv_name>AVL733:ID</pv_name>
+      <width>120</width>
+      <height>35</height>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="16.0">
+        </font>
+      </font>
+      <background_color>
+        <color red="240" green="240" blue="240" alpha="0">
+        </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <rules>
+        <rule name="Device Presence" prop_id="foreground_color" out_exp="false">
+          <exp bool_exp="pv0 == 1">
+            <value>
+              <color name="OK" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 == 0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>AVL733:DEVICE:ONLINE</pv_name>
+          <pv_name>AVL733:DEVICE:ONLINE</pv_name>
+        </rule>
+      </rules>
+    </widget>
+  </widget>
+  <widget type="navtabs" version="2.0.0">
+    <name>MainNavigatioTabs</name>
+    <tabs>
+      <tab>
+        <name>Online</name>
+        <file>AVL733_ChldScreenLiveScreen.bob</file>
+        <macros>
+        </macros>
+        <group_name></group_name>
+        <selected_color>
+          <color red="236" green="236" blue="236">
+          </color>
+        </selected_color>
+        <deselected_color>
+          <color red="200" green="200" blue="200">
+          </color>
+        </deselected_color>
+      </tab>
+      <tab>
+        <name>Interval Mode</name>
+        <file>AVL733_ChldScreenIntervalMeasurement.bob</file>
+        <macros>
+        </macros>
+        <group_name></group_name>
+        <selected_color>
+          <color red="236" green="236" blue="236">
+          </color>
+        </selected_color>
+        <deselected_color>
+          <color red="200" green="200" blue="200">
+          </color>
+        </deselected_color>
+      </tab>
+      <tab>
+        <name>Time Mode</name>
+        <file>AVL733_ChldScreenTimeMeasurement.bob</file>
+        <macros>
+        </macros>
+        <group_name></group_name>
+        <selected_color>
+          <color red="236" green="236" blue="236">
+          </color>
+        </selected_color>
+        <deselected_color>
+          <color red="200" green="200" blue="200">
+          </color>
+        </deselected_color>
+      </tab>
+      <tab>
+        <name>Settings</name>
+        <file>AVL733_ChldScreenSettings.bob</file>
+        <macros>
+        </macros>
+        <group_name></group_name>
+        <selected_color>
+          <color red="236" green="236" blue="236">
+          </color>
+        </selected_color>
+        <deselected_color>
+          <color red="200" green="200" blue="200">
+          </color>
+        </deselected_color>
+      </tab>
+      <tab>
+        <name>AK Command</name>
+        <file>AVL733_ChldScreenSendRecieveManually.bob</file>
+        <macros>
+        </macros>
+        <group_name></group_name>
+        <selected_color>
+          <color red="236" green="236" blue="236">
+          </color>
+        </selected_color>
+        <deselected_color>
+          <color red="200" green="200" blue="200">
+          </color>
+        </deselected_color>
+      </tab>
+      <tab>
+        <name>Parameter</name>
+        <file></file>
+        <macros>
+        </macros>
+        <group_name></group_name>
+        <selected_color>
+          <color red="236" green="236" blue="236">
+          </color>
+        </selected_color>
+        <deselected_color>
+          <color red="200" green="200" blue="200">
+          </color>
+        </deselected_color>
+      </tab>
+      <tab>
+        <name>Service</name>
+        <file></file>
+        <macros>
+        </macros>
+        <group_name></group_name>
+        <selected_color>
+          <color red="236" green="236" blue="236">
+          </color>
+        </selected_color>
+        <deselected_color>
+          <color red="200" green="200" blue="200">
+          </color>
+        </deselected_color>
+      </tab>
+      <tab>
+        <name>Logs</name>
+        <file>AVL733_ChldScreenTxRxLog.bob</file>
+        <macros>
+        </macros>
+        <group_name></group_name>
+        <selected_color>
+          <color red="236" green="236" blue="236">
+          </color>
+        </selected_color>
+        <deselected_color>
+          <color red="200" green="200" blue="200">
+          </color>
+        </deselected_color>
+      </tab>
+    </tabs>
+    <x>40</x>
+    <y>220</y>
+    <width>1480</width>
+    <height>990</height>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>GetState_1</name>
+    <actions>
+      <action type="write_pv">
+        <description>Refresh State</description>
+        <pv_name>AVL733:STATE.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Refresh State</text>
+    <x>805</x>
+    <y>161</y>
+    <width>104</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+</display>

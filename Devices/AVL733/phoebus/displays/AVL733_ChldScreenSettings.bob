@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>AVL733_ChldScreenSettings</name>
+  <width>500</width>
+  <height>300</height>
+  <background_color>
+    <color name="Grid" red="128" green="128" blue="128">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>Settings</text>
+    <x>232</x>
+    <y>20</y>
+    <width>200</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="24.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>StateLabel</name>
+    <text>*EMPA Measurement Parameters.</text>
+    <x>17</x>
+    <y>52</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="ITALIC" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>GetError</name>
+    <actions execute_as_one="true">
+      <action type="write_pv">
+        <description>Set Setting Values</description>
+        <pv_name>AVL733:PARAM:EMPA:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+      <action type="write_pv">
+        <description>Retrieve the updated values.</description>
+        <pv_name>AVL733:PARAM:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Set Values
+</text>
+    <x>260</x>
+    <y>220</y>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry</name>
+    <pv_name>AVL733:PARAM:COUNT:SP</pv_name>
+    <x>260</x>
+    <y>112</y>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <format>1</format>
+    <precision>0</precision>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry_1</name>
+    <pv_name>AVL733:PARAM:WEIGHT:SP</pv_name>
+    <x>260</x>
+    <y>182</y>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>0</precision>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry_2</name>
+    <pv_name>AVL733:PARAM:TIME:SP</pv_name>
+    <x>260</x>
+    <y>144</y>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>FillingLevelLabel_1</name>
+    <text>No. of measurements</text>
+    <x>90</x>
+    <y>112</y>
+    <width>187</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>FillingLevelLabel_2</name>
+    <text>Measurement time</text>
+    <x>90</x>
+    <y>144</y>
+    <width>187</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>FillingLevelLabel_3</name>
+    <text>Measurement weight</text>
+    <x>90</x>
+    <y>176</y>
+    <width>187</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+  </widget>
+</display>

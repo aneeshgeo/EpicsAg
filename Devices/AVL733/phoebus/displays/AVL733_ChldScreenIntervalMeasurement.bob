@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>AVL733_ChldScreenIntervalMeasurement</name>
+  <width>750</width>
+  <height>700</height>
+  <background_color>
+    <color name="Grid" red="128" green="128" blue="128">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>INTERVAL MEASUREMENT</text>
+    <x>195</x>
+    <y>40</y>
+    <width>315</width>
+    <height>27</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="24.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+    <auto_size>true</auto_size>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>StartInterval</name>
+    <actions>
+      <action type="write_pv">
+        <description>Start Interval</description>
+        <pv_name>AVL733:INTERVAL:START:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Start Interval</text>
+    <x>86</x>
+    <y>250</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>StopInterval</name>
+    <actions>
+      <action type="write_pv">
+        <description>Stop Interval</description>
+        <pv_name>AVL733:INTERVAL:STOP:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Stop Interval</text>
+    <x>289</x>
+    <y>250</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>IntervalRateLabel</name>
+    <text>Interval Rate (kg/h)</text>
+    <x>36</x>
+    <y>351</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>IntervalRate</name>
+    <pv_name>AVL733:INTERVAL:MEASUREMENT:RATE</pv_name>
+    <x>195</x>
+    <y>351</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>3</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>IntervalTimeLabel</name>
+    <text>Interval Time (s)</text>
+    <x>36</x>
+    <y>401</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>IntervalTime</name>
+    <pv_name>AVL733:INTERVAL:MEASUREMENT:TIME</pv_name>
+    <x>195</x>
+    <y>401</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>IntervalConsumptionLabel</name>
+    <text>Interval Consumption (g)</text>
+    <x>369</x>
+    <y>351</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>IntervalConsumption</name>
+    <pv_name>AVL733:INTERVAL:MEASUREMENT:CONSUMPTION</pv_name>
+    <x>561</x>
+    <y>351</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>2</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>TotalRateLabel</name>
+    <text>Total Rate (kg/h)</text>
+    <x>36</x>
+    <y>516</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TotalRate</name>
+    <pv_name>AVL733:INTERVAL:TOTAL:RATE</pv_name>
+    <x>195</x>
+    <y>516</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>3</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>TotalTimeLabel</name>
+    <text>Total Time (s)</text>
+    <x>36</x>
+    <y>558</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TotalTime</name>
+    <pv_name>AVL733:INTERVAL:TOTAL:TIME</pv_name>
+    <x>195</x>
+    <y>558</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>TotalConsumptionLabel</name>
+    <text>Total Consumption (g)</text>
+    <x>369</x>
+    <y>516</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>TotalConsumption</name>
+    <pv_name>AVL733:INTERVAL:TOTAL:CONSUMPTION</pv_name>
+    <x>561</x>
+    <y>516</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>2</precision>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadTotal</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read AIMG</description>
+        <pv_name>AVL733:INTERVAL:TOTAL:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read AIMG</text>
+    <x>561</x>
+    <y>558</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultSection</name>
+    <text>Last Measurement Result</text>
+    <x>36</x>
+    <y>110</y>
+    <width>400</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultNumberLabel</name>
+    <text>Result Number</text>
+    <x>36</x>
+    <y>142</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ResultNumber</name>
+    <pv_name>AVL733:RESULT:NUMBER</pv_name>
+    <x>173</x>
+    <y>142</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultRateLabel</name>
+    <text>Result Rate (kg/h)</text>
+    <x>343</x>
+    <y>142</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ResultRate</name>
+    <pv_name>AVL733:RESULT:RATE</pv_name>
+    <x>553</x>
+    <y>142</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>3</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultTimeLabel</name>
+    <text>Result Time (s)</text>
+    <x>36</x>
+    <y>182</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ResultTime</name>
+    <pv_name>AVL733:RESULT:TIME</pv_name>
+    <x>173</x>
+    <y>182</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>1</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultConsumptionLabel</name>
+    <text>Result Consumption (g)</text>
+    <x>343</x>
+    <y>182</y>
+    <width>260</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>ResultConsumption</name>
+    <pv_name>AVL733:RESULT:CONSUMPTION</pv_name>
+    <x>553</x>
+    <y>182</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>2</precision>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadResult</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read AERG Result</description>
+        <pv_name>AVL733:RESULT:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read AERG Result</text>
+    <x>497</x>
+    <y>250</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ReadInterval_1</name>
+    <actions>
+      <action type="write_pv">
+        <description>Read AIMW</description>
+        <pv_name>AVL733:INTERVAL:MEASUREMENT:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Read AIMW</text>
+    <x>561</x>
+    <y>401</y>
+    <width>155</width>
+    <height>38</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultSection_1</name>
+    <text>Interval Measuring Value</text>
+    <x>36</x>
+    <y>315</y>
+    <width>400</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>ResultSection_2</name>
+    <text>Total Interval Measuring Value</text>
+    <x>36</x>
+    <y>480</y>
+    <width>400</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="18.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Read_Background" red="240" green="240" blue="240">
+      </color>
+    </foreground_color>
+  </widget>
+</display>
