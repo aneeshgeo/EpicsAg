@@ -1,0 +1,46 @@
+name: SGX-BLD1 Automated Tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Devices/SGX-BLD1/**'
+      - '.github/workflows/sgx-bld1-tests.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Devices/SGX-BLD1/**'
+      - '.github/workflows/sgx-bld1-tests.yml'
+
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Python and Configuration Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate Python syntax
+        run: |
+          python -m compileall -q Devices/SGX-BLD1/python
+
+      - name: Validate JSON configuration files
+        run: |
+          python -m json.tool Devices/SGX-BLD1/python/decoder/sgx_bld1.json > /dev/null
+          python -m json.tool Devices/SGX-BLD1/python/config/sgx_bld1.json > /dev/null
+
+      - name: Run unit tests
+        working-directory: Devices/SGX-BLD1/python
+        run: |
+          python -m unittest discover -s tests -v
