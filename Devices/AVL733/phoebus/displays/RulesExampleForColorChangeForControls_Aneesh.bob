@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>Rules Example</name>
+  <width>500</width>
+  <height>350</height>
+  <background_color>
+    <color name="Grid" red="128" green="128" blue="128">
+    </color>
+  </background_color>
+  <grid_step_x>5</grid_step_x>
+  <grid_step_y>5</grid_step_y>
+  <widget type="label" version="2.0.0">
+    <name>Label_6</name>
+    <text>*Auther: AneeshGeorge</text>
+    <x>354</x>
+    <y>325</y>
+    <width>115</width>
+    <height>16</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="10.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <auto_size>true</auto_size>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry</name>
+    <pv_name>loc://AVL733_TEST_LEVEL(69.93)</pv_name>
+    <x>35</x>
+    <y>215</y>
+    <height>30</height>
+    <font>
+      <font name="Default Bold" family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <precision>0</precision>
+  </widget>
+  <widget type="progressbar" version="2.0.0">
+    <name>Progress Bar_1</name>
+    <pv_name>loc://AVL733_TEST_LEVEL</pv_name>
+    <x>35</x>
+    <y>255</y>
+    <width>450</width>
+    <height>60</height>
+    <rules>
+      <rule name="Warning" prop_id="fill_color" out_exp="false">
+        <exp bool_exp="pv0 &lt; 200">
+          <value>
+            <color name="MAJOR" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 200 and pv0 &lt; 400">
+          <value>
+            <color red="249" green="237" blue="42">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 1600 and pv0 &lt; 1800">
+          <value>
+            <color name="Attention" red="255" green="160" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 1800">
+          <value>
+            <color name="MAJOR" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>loc://AVL733_TEST_LEVEL</pv_name>
+      </rule>
+    </rules>
+    <limits_from_pv>false</limits_from_pv>
+    <maximum>2000.0</maximum>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label</name>
+    <text>Enter the new values, Based on the range defined in the rule Bar color changes</text>
+    <x>35</x>
+    <y>10</y>
+    <width>395</width>
+    <height>61</height>
+    <font>
+      <font name="Header 3" family="Liberation Sans" style="BOLD" size="16.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <auto_size>true</auto_size>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_1</name>
+    <text>pv0 &lt; 200   Red</text>
+    <x>50</x>
+    <y>71</y>
+    <width>355</width>
+    <height>16</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <auto_size>true</auto_size>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_2</name>
+    <text>pv0 &gt;= 200 and pv0 &lt; 400 Yellow</text>
+    <x>50</x>
+    <y>97</y>
+    <width>355</width>
+    <height>16</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <auto_size>true</auto_size>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_3</name>
+    <text>pv0 &gt;= 400 and pv0 &lt; 1600  Green</text>
+    <x>50</x>
+    <y>123</y>
+    <width>355</width>
+    <height>16</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <auto_size>true</auto_size>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_4</name>
+    <text>pv0 &gt;= 1600 and pv0 &lt; 1800  Orange</text>
+    <x>50</x>
+    <y>149</y>
+    <width>355</width>
+    <height>16</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <auto_size>true</auto_size>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_5</name>
+    <text>pv0 &gt;= 1800   Red</text>
+    <x>50</x>
+    <y>175</y>
+    <width>355</width>
+    <height>16</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color name="Header_ForeGround" red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <auto_size>true</auto_size>
+  </widget>
+</display>

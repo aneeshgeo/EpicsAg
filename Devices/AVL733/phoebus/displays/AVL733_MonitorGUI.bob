@@ -295,7 +295,7 @@
     <x>120</x>
     <y>291</y>
     <width>221</width>
-    <height>19</height>
+    <height>18</height>
     <visible>false</visible>
     <font>
       <font family="Liberation Sans" style="BOLD" size="16.0">
@@ -334,7 +334,7 @@
       <x>298</x>
       <y>9</y>
       <width>221</width>
-      <height>19</height>
+      <height>18</height>
       <visible>false</visible>
       <font>
         <font family="Liberation Sans" style="BOLD" size="16.0">

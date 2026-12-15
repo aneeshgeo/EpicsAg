@@ -181,14 +181,62 @@
       <width>90</width>
       <height>407</height>
       <precision>1</precision>
-      <show_alarm_limits>true</show_alarm_limits>
+      <minor_alarm_color>
+        <color red="255" green="237" blue="0">
+        </color>
+      </minor_alarm_color>
       <fill_color>
         <color name="Attention" red="255" green="160" blue="0">
         </color>
       </fill_color>
+      <empty_color>
+        <color name="Button_Background" red="210" green="210" blue="210">
+        </color>
+      </empty_color>
       <perpendicular_tick_labels>true</perpendicular_tick_labels>
       <tank_border_width>5</tank_border_width>
+      <rules>
+        <rule name="LimitWarningColor" prop_id="fill_color" out_exp="false">
+          <exp bool_exp="pv0 &lt; 200">
+            <value>
+              <color red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 &gt;= 200 and pv0 &lt; 400">
+            <value>
+              <color red="255" green="232" blue="100">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 &gt;= 400 and pv0 &lt; 1600">
+            <value>
+              <color red="93" green="255" blue="19">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 &gt;= 1600 and pv0 &lt; 1800">
+            <value>
+              <color name="Attention" red="255" green="160" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 &gt;= 1800">
+            <value>
+              <color red="255" green="0" blue="7">
+              </color>
+            </value>
+          </exp>
+          <pv_name>AVL733:ASER:LEVEL</pv_name>
+        </rule>
+      </rules>
+      <limits_from_pv>false</limits_from_pv>
       <maximum>2000.0</maximum>
+      <alarm_limits_from_pv>false</alarm_limits_from_pv>
+      <level_lolo>100.0</level_lolo>
+      <level_low>200.0</level_low>
+      <level_high>1800.0</level_high>
+      <level_hihi>1900.0</level_hihi>
     </widget>
   </widget>
   <widget type="action_button" version="3.0.0">
@@ -773,5 +821,136 @@
     <width>155</width>
     <height>38</height>
     <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Group</name>
+    <x>15</x>
+    <y>450</y>
+    <width>855</width>
+    <height>20</height>
+    <style>3</style>
+    <transparent>true</transparent>
+    <widget type="progressbar" version="2.0.0">
+      <name>Progress Bar</name>
+      <pv_name>AVL733:ASER:LEVEL</pv_name>
+      <width>855</width>
+      <fill_color>
+        <color red="0" green="0" blue="255">
+        </color>
+      </fill_color>
+      <rules>
+        <rule name="Warning" prop_id="fill_color" out_exp="false">
+          <exp bool_exp="pv0 &lt; 200">
+            <value>
+              <color name="MAJOR" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 &gt;= 200 and pv0 &lt; 400">
+            <value>
+              <color red="255" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 &gt;= 400 and pv0 &lt; 1600">
+            <value>
+              <color name="OK" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 &gt;= 1600 and pv0 &lt; 1800">
+            <value>
+              <color name="MINOR" red="255" green="128" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0 &gt;= 1800">
+            <value>
+              <color name="MAJOR" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>AVL733:ASER:LEVEL</pv_name>
+        </rule>
+      </rules>
+      <limits_from_pv>false</limits_from_pv>
+      <maximum>2000.0</maximum>
+    </widget>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>Text Entry</name>
+    <pv_name>loc://AVL733_TEST_LEVEL(69.93)</pv_name>
+    <x>525</x>
+    <y>500</y>
+  </widget>
+  <widget type="progressbar" version="2.0.0">
+    <name>Progress Bar_1</name>
+    <pv_name>loc://AVL733_TEST_LEVEL</pv_name>
+    <x>450</x>
+    <y>480</y>
+    <width>270</width>
+    <rules>
+      <rule name="Warning" prop_id="fill_color" out_exp="false">
+        <exp bool_exp="pv0 &lt; 200">
+          <value>
+            <color name="MAJOR" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 200 and pv0 &lt; 400">
+          <value>
+            <color name="ActiveText" red="255" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 1600 and pv0 &lt; 1800">
+          <value>
+            <color name="Attention" red="255" green="160" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0 &gt;= 1800">
+          <value>
+            <color name="MAJOR" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>loc://AVL733_TEST_LEVEL</pv_name>
+      </rule>
+      <rule name="New Rule" prop_id="fill_color" out_exp="false">
+      </rule>
+    </rules>
+    <limits_from_pv>false</limits_from_pv>
+    <maximum>2000.0</maximum>
+  </widget>
+  <widget type="tank" version="2.0.0">
+    <name>Tank_2 Bkup</name>
+    <pv_name>AVL733:ASER:LEVEL</pv_name>
+    <x>730</x>
+    <y>260</y>
+    <width>90</width>
+    <height>407</height>
+    <precision>1</precision>
+    <show_alarm_limits>true</show_alarm_limits>
+    <minor_alarm_color>
+      <color red="255" green="237" blue="0">
+      </color>
+    </minor_alarm_color>
+    <fill_color>
+      <color name="Attention" red="255" green="160" blue="0">
+      </color>
+    </fill_color>
+    <empty_color>
+      <color name="Button_Background" red="210" green="210" blue="210">
+      </color>
+    </empty_color>
+    <perpendicular_tick_labels>true</perpendicular_tick_labels>
+    <tank_border_width>5</tank_border_width>
+    <maximum>2000.0</maximum>
+    <alarm_limits_from_pv>false</alarm_limits_from_pv>
+    <level_lolo>100.0</level_lolo>
+    <level_low>200.0</level_low>
+    <level_high>1800.0</level_high>
+    <level_hihi>1900.0</level_hihi>
   </widget>
 </display>
