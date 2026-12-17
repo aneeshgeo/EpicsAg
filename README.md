@@ -1,4 +1,3 @@
-$ cat
 # EPICS Instrument Control and Laboratory Development
 
 Central repository for EPICS-based instrument integration, control systems,
@@ -7,14 +6,18 @@ data acquisition, monitoring and Phoebus operator interfaces.
 ## Repository Structure
 
 - Devices/       Individual instrument and device projects
+- Support/       EPICS Base, support modules and Phoebus source
 - Documentation/ Technical documentation and development notes
 - Scripts/       Shared utilities and automation scripts
 
 ## Devices
 
 - AVL733/        AVL733S Fuel Balance Monitor
-- AVL415/        AVL415 Instrument Integration
 - SGX-BLD1/      SGX BLD1 Gas Sensor and CAN Integration
+
+## Additional Instrument Displays
+
+- AVL415 Phoebus displays are preserved in Support/phoebus.
 
 ## Development Environment
 
@@ -34,4 +37,3 @@ GitHub is used for remote storage, collaboration and project history.
 
 Production IOC configurations must be protected.
 Experimental changes should be developed and tested separately.
-[Command and output copied to clipboard]
