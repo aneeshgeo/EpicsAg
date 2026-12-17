@@ -1,0 +1,616 @@
+record(stringin, "AVL733:ID")
+{
+    field(DESC, "AVL 733S Instrument Identification")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getId AVL733")
+    field(SCAN, "1 second")
+}
+
+record(calc, "AVL733:DEVICE:ONLINE")
+{
+    field(DESC, "AVL733 Device Presence")
+    field(INPA, "AVL733:ID.SEVR NPP")
+    field(CALC, "A=0")
+    field(SCAN, "1 second")
+}
+
+record(stringin, "AVL733:STATE")
+{
+    field(DESC, "AVL 733S Operating State")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getState AVL733")
+    field(SCAN, "Passive")
+}
+
+record(stringin, "AVL733:ERROR")
+{
+    field(DESC, "AVL 733S Error Information")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getError AVL733")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:ERROR:CODE:READ")
+{
+    field(DESC, "ASTF Numeric Error Code")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getErrorCode AVL733")
+    field(SCAN, "2 second")
+    field(FLNK, "AVL733:ERROR:MESSAGE")
+}
+
+record(mbbi, "AVL733:ERROR:MESSAGE")
+{
+    field(DESC, "AVL733 Error Message")
+    field(DTYP, "Soft Channel")
+    field(INP, "0")
+    field(SIMM, "YES")
+    field(SIOL, "AVL733:ERROR:CODE:READ NPP")
+
+    field(ZRST, "No Error")
+    field(ONST, "Check sum error")
+    field(TWST, "RS232 Error")
+    field(THST, "Fuel meter overfilled")
+    field(FRST, "Gain Test fault")
+    field(FVST, "Accuracy check not passed")
+    field(SXST, "Fuel meter not calibrated")
+    field(SVST, "Filling level below 0 g")
+    field(EIST, "Filling rate <20 kg/h")
+    field(NIST, "System Error-Do reset")
+}
+
+
+record(longin, "AVL733:REMOTE:STATUS")
+{
+    field(DESC, "SREM Remote Mode Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto setRemote AVL733")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:MANUAL:STATUS")
+{
+    field(DESC, "SMAN Manual Mode Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto setManual AVL733")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:MEASURING:STATUS")
+{
+    field(DESC, "SMES Activate Measuring Mode Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto setMeasuringMode AVL733")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:STANDBY:STATUS")
+{
+    field(DESC, "STBY Activate Standby Mode Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto setStandbyMode AVL733")
+    field(SCAN, "Passive")
+}
+record(ai, "AVL733:AMES")
+{
+    field(DESC, "AVL 733S AMES Measurement")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getAMES AVL733")
+    field(SCAN, "Passive")
+    field(PREC, "3")
+}
+
+record(stringin, "AVL733:AMES:RAW")
+{
+    field(DESC, "AVL 733S Instantaneous Value Raw")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getAMESRaw AVL733")
+    field(SCAN, "Passive")
+}
+
+
+record(bi, "AVL733:AMES:MARKER")
+{
+    field(DESC, "AMES Conditional Marker")
+    field(DTYP, "Soft Channel")
+    field(ZNAM, "Absent")
+    field(ONAM, "Present")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:PARAM:STATUS")
+{
+    field(DESC, "AMPA Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getAMPA(AVL733) AVL733")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:PARAM:COUNT:RBV")
+{
+    field(DESC, "Measurement Count Readback")
+    field(DTYP, "Soft Channel")
+    field(SCAN, "Passive")
+}
+
+record(ai, "AVL733:PARAM:TIME:RBV")
+{
+    field(DESC, "Measurement Time Readback")
+    field(DTYP, "Soft Channel")
+    field(PREC, "1")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:PARAM:WEIGHT:RBV")
+{
+    field(DESC, "Measurement Weight Readback")
+    field(DTYP, "Soft Channel")
+    field(SCAN, "Passive")
+}
+
+record(longout, "AVL733:PARAM:COUNT:SP")
+{
+    field(DESC, "Measurement Count Setpoint")
+    field(DTYP, "Soft Channel")
+    field(VAL, "1")
+    field(LOPR, "0")
+    field(HOPR, "99")
+    field(DRVL, "0")
+    field(DRVH, "99")
+}
+
+record(ao, "AVL733:PARAM:TIME:SP")
+{
+    field(DESC, "Measurement Time Setpoint")
+    field(DTYP, "Soft Channel")
+    field(VAL, "5.0")
+    field(PREC, "1")
+    field(LOPR, "0.6")
+    field(HOPR, "90000")
+    field(DRVL, "0.6")
+    field(DRVH, "90000")
+}
+
+record(longout, "AVL733:PARAM:WEIGHT:SP")
+{
+    field(DESC, "Measurement Weight Setpoint")
+    field(DTYP, "Soft Channel")
+    field(VAL, "50")
+    field(LOPR, "1")
+    field(HOPR, "1800")
+    field(DRVL, "1")
+    field(DRVH, "1800")
+}
+
+record(longin, "AVL733:PARAM:EMPA:STATUS")
+{
+    field(DESC, "EMPA Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto setEMPA(AVL733) AVL733")
+    field(SCAN, "Passive")
+}
+record(longin, "AVL733:INTERVAL:START:STATUS")
+{
+    field(DESC, "Start Interval Measurement Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto startIntervalMeasurement AVL733")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:INTERVAL:STOP:STATUS")
+{
+    field(DESC, "Stop Interval Measurement Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto stopIntervalMeasurement AVL733")
+    field(SCAN, "Passive")
+}
+
+record(ai, "AVL733:INTERVAL:MEASUREMENT:RATE")
+{
+    field(DESC, "Interval Mean Measuring Rate")
+    field(DTYP, "Soft Channel")
+    field(PREC, "3")
+    field(EGU, "kg/h")
+}
+
+record(ai, "AVL733:INTERVAL:MEASUREMENT:TIME")
+{
+    field(DESC, "Interval Averaging Time")
+    field(DTYP, "Soft Channel")
+    field(PREC, "1")
+    field(EGU, "s")
+}
+
+record(ai, "AVL733:INTERVAL:MEASUREMENT:CONSUMPTION")
+{
+    field(DESC, "Interval Consumption")
+    field(DTYP, "Soft Channel")
+    field(PREC, "2")
+    field(EGU, "g")
+}
+
+record(longin, "AVL733:INTERVAL:MEASUREMENT:STATUS")
+{
+    field(DESC, "AIMW Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getIntervalMeasurement(AVL733) AVL733")
+    field(SCAN, "Passive")
+}
+
+record(ai, "AVL733:INTERVAL:TOTAL:RATE")
+{
+    field(DESC, "Total Interval Mean Measuring Rate")
+    field(DTYP, "Soft Channel")
+    field(PREC, "3")
+    field(EGU, "kg/h")
+}
+
+record(ai, "AVL733:INTERVAL:TOTAL:TIME")
+{
+    field(DESC, "Total Interval Averaging Time")
+    field(DTYP, "Soft Channel")
+    field(PREC, "1")
+    field(EGU, "s")
+}
+
+record(ai, "AVL733:INTERVAL:TOTAL:CONSUMPTION")
+{
+    field(DESC, "Total Interval Consumption")
+    field(DTYP, "Soft Channel")
+    field(PREC, "2")
+    field(EGU, "g")
+}
+
+record(longin, "AVL733:INTERVAL:TOTAL:STATUS")
+{
+    field(DESC, "AIMG Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getTotalIntervalMeasurement(AVL733) AVL733")
+    field(SCAN, "Passive")
+}
+record(longin, "AVL733:RESULT:STATUS")
+{
+    field(DESC, "AERG Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getMeasurementResult(AVL733) AVL733")
+    field(SCAN, "1 second")
+}
+
+record(longin, "AVL733:RESULT:NUMBER")
+{
+    field(DESC, "Measurement Result Number")
+    field(DTYP, "Soft Channel")
+}
+
+record(ai, "AVL733:RESULT:RATE")
+{
+    field(DESC, "Measurement Result Mean Rate")
+    field(DTYP, "Soft Channel")
+    field(PREC, "3")
+    field(EGU, "kg/h")
+}
+
+record(ai, "AVL733:RESULT:TIME")
+{
+    field(DESC, "Measurement Result Time")
+    field(DTYP, "Soft Channel")
+    field(PREC, "1")
+    field(EGU, "s")
+}
+
+record(ai, "AVL733:RESULT:CONSUMPTION")
+{
+    field(DESC, "Measurement Result Consumption")
+    field(DTYP, "Soft Channel")
+    field(PREC, "2")
+    field(EGU, "g")
+}
+record(stringin, "AVL733:AWRT:RAW")
+{
+    field(DESC, "AWRT Raw Response")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getAWRTRaw(AVL733) AVL733")
+    field(SCAN, "Passive")
+}
+
+record(stringin, "AVL733:ASER:RAW")
+{
+    field(DESC, "ASER Raw Response")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getASERRaw(AVL733) AVL733")
+    field(SCAN, "Passive")
+}
+
+record(waveform, "AVL733:ASER:WAVE")
+{
+    field(DESC, "ASER Complete Raw Response")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getASERRaw(AVL733) AVL733")
+    field(FTVL, "CHAR")
+    field(NELM, "128")
+    field(SCAN, "Passive")
+}
+
+record(longin, "AVL733:ASER:STATUS")
+{
+    field(DESC, "ASER Response Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getASER(AVL733) AVL733")
+    field(SCAN, "1 second")
+}
+
+record(stringin, "AVL733:ASER:METER")
+{
+    field(DESC, "ASER Meter Identification")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ASER:FUNCTION")
+{
+    field(DESC, "ASER Function Identification")
+    field(DTYP, "Soft Channel")
+}
+
+record(ai, "AVL733:ASER:LEVEL")
+{
+    field(DESC, "ASER Filling Level (g)")
+    field(DTYP, "Soft Channel")
+    field(PREC, "2")
+    field(EGU, "g")
+}
+
+record(stringin, "AVL733:ASER:RATE")
+{
+    field(DESC, "ASER Instantaneous Rate (kg/h)")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ASER:NUMBER")
+{
+    field(DESC, "ASER Measurement Number")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ASER:CONSUMPTION")
+{
+    field(DESC, "ASER Consumption (g)")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ASER:TIME")
+{
+    field(DESC, "ASER Averaging Time (s)")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ASER:SENSOR")
+{
+    field(DESC, "ASER Sensor Signal (V)")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ASER:TEMPERATURE")
+{
+    field(DESC, "ASER Temperature (C)")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ASER:VOLTAGE")
+{
+    field(DESC, "ASER Supply Voltage (V)")
+    field(DTYP, "Soft Channel")
+}
+record(longin, "AVL733:AWRT:STATUS")
+{
+    field(DESC, "AWRT Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getAWRT(AVL733) AVL733")
+    field(SCAN, "Passive")
+}
+
+record(ai, "AVL733:AWRT:LEVEL")
+{
+    field(DESC, "Current Filling Level")
+    field(DTYP, "Soft Channel")
+    field(PREC, "2")
+    field(EGU, "g")
+}
+
+record(ai, "AVL733:AWRT:RATE")
+{
+    field(DESC, "Instantaneous Measuring Rate")
+    field(DTYP, "Soft Channel")
+    field(PREC, "3")
+    field(EGU, "kg/h")
+}
+
+record(stringin, "AVL733:AWRT:NUMBER:RAW")
+{
+    field(DESC, "Measurement Number Raw")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:AWRT:CONSUMPTION:RAW")
+{
+    field(DESC, "Consumption Raw")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:AWRT:TIME:RAW")
+{
+    field(DESC, "Averaging Time Raw")
+    field(DTYP, "Soft Channel")
+}
+
+record(longin, "AVL733:ABEW:STATUS")
+{
+    field(DESC, "ABEW Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getABEW(AVL733) AVL733")
+    field(SCAN, "1 second")
+}
+
+record(stringin, "AVL733:ABEW:COUNT")
+{
+    field(DESC, "Number of Measurements")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ABEW:MEAN")
+{
+    field(DESC, "Mean Measuring Rate (kg/h)")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ABEW:MAX")
+{
+    field(DESC, "Maximum Measuring Rate (kg/h)")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ABEW:MIN")
+{
+    field(DESC, "Minimum Measuring Rate (kg/h)")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringin, "AVL733:ABEW:SIGMA")
+{
+    field(DESC, "Sigma n-1 Standard Deviation (kg/h)")
+    field(DTYP, "Soft Channel")
+}
+
+record(longin, "AVL733:PRESELECTED:TIME:STATUS")
+{
+    field(DESC, "SMZV Command Status")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto startPreselectedTimeMeasurement(AVL733) AVL733")
+    field(SCAN, "Passive")
+}
+
+# Individual AVL733 operating state components
+record(mbbi, "AVL733:STATE:CONTROL")
+{
+    field(DESC, "Control Mode")
+    field(DTYP, "Soft Channel")
+    field(INP, "0")
+    field(SIMM, "YES")
+    field(SIOL, "AVL733:STATE:CONTROL:INDEX NPP")
+    field(ZRST, "Remote Mode")
+    field(ONST, "Manual Mode")
+    field(FLNK, "AVL733:STATE:MEASUREMENT")
+}
+
+record(mbbi, "AVL733:STATE:MEASUREMENT")
+{
+    field(DESC, "Measurement State")
+    field(DTYP, "Soft Channel")
+    field(INP, "0")
+    field(SIMM, "YES")
+    field(SIOL, "AVL733:STATE:MEASUREMENT:INDEX NPP")
+    field(ZRST, "Measurement Mode")
+    field(ONST, "Standby Mode")
+    field(TWST, "Interval Mode")
+    field(THST, "Preselected-Time Mode")
+    field(FRST, "Preselected-Weight Mode")
+    field(FVST, "Auto Calibration Mode")
+    field(SXST, "Accuracy Check Mode")
+    field(SVST, "Reset")
+    field(FLNK, "AVL733:STATE:FILLING_VALVE")
+}
+
+record(mbbi, "AVL733:STATE:FILLING_VALVE")
+{
+    field(DESC, "Filling-up Valve State")
+    field(DTYP, "Soft Channel")
+    field(INP, "0")
+    field(SIMM, "YES")
+    field(SIOL, "AVL733:STATE:FILLING_VALVE:INDEX NPP")
+    field(ZRST, "Valve Closed")
+    field(ONST, "Valve Open")
+    field(FLNK, "AVL733:STATE:BYPASS_VALVE")
+}
+
+record(mbbi, "AVL733:STATE:BYPASS_VALVE")
+{
+    field(DESC, "Bypass Valve State")
+    field(DTYP, "Soft Channel")
+    field(INP, "0")
+    field(SIMM, "YES")
+    field(SIOL, "AVL733:STATE:BYPASS_VALVE:INDEX NPP")
+    field(ZRST, "Valve Closed")
+    field(ONST, "Valve Open")
+}
+
+record(longin, "AVL733:STATE:DETAILS:READ")
+{
+    field(DESC, "Read Individual Operating States")
+    field(DTYP, "stream")
+    field(INP, "@avl733.proto getStateDetails(AVL733) AVL733")
+    field(SCAN, ".5 second")
+    field(FLNK, "AVL733:STATE:CONTROL")
+}
+
+record(longout, "AVL733:STATE:CONTROL:INDEX")
+{
+    field(DESC, "Control Mode Enum Index")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0")
+}
+
+record(longout, "AVL733:STATE:MEASUREMENT:INDEX")
+{
+    field(DESC, "Measurement State Enum Index")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0")
+}
+
+record(longout, "AVL733:STATE:FILLING_VALVE:INDEX")
+{
+    field(DESC, "Filling Valve Enum Index")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0")
+}
+
+record(longout, "AVL733:STATE:BYPASS_VALVE:INDEX")
+{
+    field(DESC, "Bypass Valve Enum Index")
+    field(DTYP, "Soft Channel")
+    field(VAL, "0")
+}
+
+# Manual command interface
+record(stringout, "AVL733:USERCMD:COMMAND")
+{
+    field(DESC, "User Entered Command")
+    field(DTYP, "Soft Channel")
+}
+
+record(stringout, "AVL733:USERCMD:SEND")
+{
+    field(DESC, "Send Manual Command")
+    field(DTYP, "stream")
+    field(OUT, "@avl733.proto manualCommand(AVL733) AVL733")
+    field(DOL, "AVL733:USERCMD:COMMAND NPP")
+    field(OMSL, "closed_loop")
+    field(SCAN, "Passive")
+}
+
+record(waveform, "AVL733:USERCMD:RESPONSE")
+{
+    field(DESC, "Manual Command Response")
+    field(DTYP, "Soft Channel")
+    field(FTVL, "CHAR")
+    field(NELM, "256")
+    field(SCAN, "Passive")
+}
+
+# Live AVL733 serial communication log
+record(waveform, "AVL733:LOG:TXRX")
+{
+    field(DESC, "Live Serial TX/RX Log")
+    field(DTYP, "Soft Channel")
+    field(FTVL, "CHAR")
+    field(NELM, "15000")
+    field(SCAN, "Passive")
+}

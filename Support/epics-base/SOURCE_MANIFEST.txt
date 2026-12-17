@@ -1,0 +1,42 @@
+EPICS SOURCE MANIFEST
+=====================
+
+EPICS Base
+----------
+Version: R7.0.10.1-DEV
+Git commit: e6c7dd045c2f7bb6fea43961d6a7df1328bc03f7
+
+PVA SUBMODULES
+--------------
+
+normativeTypes
+Repository: https://github.com/epics-base/normativeTypesCPP
+Commit: d0022ed5f69df90b7668151c2077956e718a1f24
+
+pvAccess
+Repository: https://github.com/epics-base/pvAccessCPP
+Commit: c668f122362fe913ef68ee122a44839acccb3d56
+
+pvData
+Repository: https://github.com/epics-base/pvDataCPP
+Commit: f66492ce4bad7e513cf048e3d5c697a127d2c6ba
+
+pvDatabase
+Repository: https://github.com/epics-base/pvDatabaseCPP
+Commit: 48e6c9f5ef731fb1e078d744dbef53b46997e83f
+
+pva2pva
+Repository: https://github.com/epics-base/pva2pva
+Commit: 8fa231352dac32c08734eb04cf4b12e76895a261
+
+pvaClient
+Repository: https://github.com/epics-base/pvaClientCPP
+Commit: 429c47a34af853e396e51535833e74c31536ec3f
+
+NOTES
+-----
+1. PVA submodule source is included as ordinary files.
+2. Nested Git metadata has been excluded.
+3. CI-only .ci submodules have not been included.
+4. Generated binaries and libraries are excluded from Git.
+5. Original source commit references are preserved above.

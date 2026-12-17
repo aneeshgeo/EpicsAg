@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <width>737</width>
+  <height>813</height>
+  <background_color>
+    <color name="Header_Background" red="77" green="77" blue="77">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Label_6</name>
+    <class>TITLE</class>
+    <text>EPICS - AVL 415 Demo</text>
+    <x use_class="true">216</x>
+    <y use_class="true">33</y>
+    <width>372</width>
+    <height>42</height>
+    <font use_class="true">
+      <font name="Header 1" family="Liberation Sans" style="BOLD" size="22.0">
+      </font>
+    </font>
+    <foreground_color use_class="true">
+      <color red="255" green="255" blue="181">
+      </color>
+    </foreground_color>
+    <transparent use_class="true">true</transparent>
+    <horizontal_alignment>1</horizontal_alignment>
+    <border_color>
+      <color red="115" green="115" blue="115">
+      </color>
+    </border_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_1</name>
+    <text>Some Value:</text>
+    <y>96</y>
+    <height>34</height>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update</name>
+    <pv_name>sim://sine</pv_name>
+    <x>100</x>
+    <y>96</y>
+    <height>34</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_2</name>
+    <class>COMMENT</class>
+    <text>Some comment.</text>
+    <x>202</x>
+    <y>95</y>
+    <width>140</width>
+    <font use_class="true">
+      <font name="Comment" family="Liberation Sans" style="ITALIC" size="14.0">
+      </font>
+    </font>
+    <foreground_color use_class="true">
+      <color name="Text" red="0" green="0" blue="0">
+      </color>
+    </foreground_color>
+    <transparent use_class="true">true</transparent>
+    <wrap_words use_class="true">true</wrap_words>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>AVL415:TEST:STATUS</name>
+    <pv_name>AVL415:TEST:STATUS</pv_name>
+    <x>422</x>
+    <y>172</y>
+    <width>99</width>
+    <height>26</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="18.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_3</name>
+    <text>AVL 415 Status: </text>
+    <x>249</x>
+    <y>170</y>
+    <width>140</width>
+    <height>30</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="18.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="255" green="255" blue="181">
+      </color>
+    </foreground_color>
+    <border_color>
+      <color red="115" green="115" blue="115">
+      </color>
+    </border_color>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV Start</description>
+        <pv_name>AVL415:TEST:START</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>AVL415:TEST:START</pv_name>
+    <text>Start Measurement</text>
+    <x>41</x>
+    <y>421</y>
+    <width>148</width>
+    <height>113</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Test Group</name>
+    <x>54</x>
+    <y>629</y>
+    <height>151</height>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_1</name>
+      <actions>
+        <action type="write_pv">
+          <description>Test Led Write</description>
+          <pv_name>AVL415:TEST:LED</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <text>Test LED</text>
+      <x>45</x>
+      <y>5</y>
+      <width>158</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="bool_button" version="2.0.0">
+      <name>TEST led</name>
+      <pv_name>AVL415:TEST:LED</pv_name>
+      <x>53</x>
+      <y>49</y>
+      <off_color>
+        <color name="OK" red="0" green="255" blue="0">
+        </color>
+      </off_color>
+      <on_color>
+        <color name="MAJOR" red="255" green="0" blue="0">
+        </color>
+      </on_color>
+    </widget>
+    <widget type="led" version="2.0.0">
+      <name>LED</name>
+      <pv_name>AVL415:TEST:LED</pv_name>
+      <x>221</x>
+      <y>58</y>
+      <off_color>
+        <color name="On" red="0" green="255" blue="0">
+        </color>
+      </off_color>
+      <on_color>
+        <color name="STOP" red="255" green="0" blue="0">
+        </color>
+      </on_color>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>1.AVL415:TEST:LED</name>
+      <pv_name>AVL415:TEST:LED</pv_name>
+      <x>24</x>
+      <y>100</y>
+      <width>185</width>
+      <height>36</height>
+    </widget>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_3</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>AVL415:TEST:STATUS.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Get Status</text>
+    <x>53</x>
+    <y>175</y>
+    <width>154</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_5</name>
+    <actions>
+      <action type="write_pv">
+        <description>Remote On</description>
+        <pv_name>AVL415:REMOTE</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Remote Mode On</text>
+    <x>53</x>
+    <y>225</y>
+    <width>154</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_6</name>
+    <text>Remote Mode Off</text>
+    <x>53</x>
+    <y>275</y>
+    <width>154</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_8</name>
+    <actions>
+      <action type="write_pv">
+        <description>Fet device info</description>
+        <pv_name>AVL415:TEST:ID.PROC</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <text>Get Device Info</text>
+    <x>53</x>
+    <y>125</y>
+    <width>154</width>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <x>207</x>
+    <y>410</y>
+    <width>503</width>
+    <height>136</height>
+    <widget type="textupdate" version="2.0.0">
+      <name>AVL415:TEST:RESULT</name>
+      <pv_name>AVL415:TEST:RESULT</pv_name>
+      <x>237</x>
+      <y>9</y>
+      <width>227</width>
+      <height>29</height>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="24.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color red="77" green="178" blue="77">
+        </color>
+      </foreground_color>
+      <format>1</format>
+      <precision>2</precision>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>Action Button_4</name>
+      <actions>
+        <action type="write_pv">
+          <description>Read Result</description>
+          <pv_name>AVL415:TEST:RESULT.PROC</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <text>Get Result</text>
+      <x>152</x>
+      <y>58</y>
+      <width>148</width>
+      <tooltip>$(actions)</tooltip>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_4</name>
+      <text>Smoke Measurement Result</text>
+      <x>1</x>
+      <y>10</y>
+      <width>260</width>
+      <height>30</height>
+      <font>
+        <font family="Liberation Sans" style="REGULAR" size="18.0">
+        </font>
+      </font>
+    </widget>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>DeviceInfo</name>
+    <pv_name>AVL415:TEST:ID
+</pv_name>
+    <x>426</x>
+    <y>127</y>
+    <width>93</width>
+    <height>26</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="18.0">
+      </font>
+    </font>
+    <format>5</format>
+    <tooltip>Info
+</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_7</name>
+    <text>AVL 415 ID</text>
+    <x>259</x>
+    <y>129</y>
+    <width>140</width>
+    <height>30</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="18.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="255" green="255" blue="181">
+      </color>
+    </foreground_color>
+    <border_color>
+      <color red="115" green="115" blue="115">
+      </color>
+    </border_color>
+  </widget>
+</display>

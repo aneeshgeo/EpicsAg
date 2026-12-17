@@ -1,4 +1,3 @@
-$ cat
 # EPICS generated build directories
 **/O.*/
 **/O.Common/
@@ -55,15 +54,9 @@ Thumbs.db
 *.pem
 *.key
 id_ed25519*
-[Command and output copied to clipboard]
 
-$ printf %s\n /Devices/AVL733/dbd/avl733.dbd
-/Devices/AVL733/dbd/avl733.dbdn
-[Command and output copied to clipboard]
+# Generated AVL733 database definition
 /Devices/AVL733/dbd/avl733.dbd
-$ printf %s\n /Devices/AVL733/db/avl733.db
-/Devices/AVL733/db/avl733.dbn
-[Command and output copied to clipboard]
-/Devices/AVL733/db/avl733.db
-/Devices/AVL733/db/avl733.db
-/Devices/AVL733/db/avl733.db
+
+# Local Phoebus IPython history
+Support/phoebus/services/bluesky-services/ipython-profile/profile_collection_sim/history.sqlite

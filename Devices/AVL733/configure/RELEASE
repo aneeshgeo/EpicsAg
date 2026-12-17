@@ -1,4 +1,4 @@
-ASYN = /home/epics/epics-modules/asyn
-STREAM = /home/epics/epics-modules/StreamDevice
+ASYN=$(TOP)/../../Support/asyn
+STREAM=$(TOP)/../../Support/StreamDevice
 
-EPICS_BASE = /home/epics/epics-base
+EPICS_BASE=$(TOP)/../../Support/epics-base

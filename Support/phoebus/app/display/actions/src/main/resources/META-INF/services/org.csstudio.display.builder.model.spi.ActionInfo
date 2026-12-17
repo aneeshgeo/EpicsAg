@@ -1,0 +1,8 @@
+org.csstudio.display.actions.OpenDisplayAction
+org.csstudio.display.actions.WritePVAction
+org.csstudio.display.actions.ExecuteScriptAction
+org.csstudio.display.actions.ExecuteCommandAction
+org.csstudio.display.actions.OpenFileAction
+org.csstudio.display.actions.OpenWebPageAction
+org.csstudio.display.actions.CloseDisplayAction
+org.csstudio.display.actions.OpenDataBrowserAction

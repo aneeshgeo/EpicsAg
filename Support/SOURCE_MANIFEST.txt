@@ -1,0 +1,98 @@
+EPICSAG SUPPORT SOURCE MANIFEST
+===============================
+
+1. EPICS BASE
+-------------
+Location: Support/epics-base
+Version: R7.0.10.1-DEV
+Upstream: https://github.com/epics-base/epics-base
+Commit: e6c7dd045c2f7bb6fea43961d6a7df1328bc03f7
+
+PVA MODULES
+-----------
+normativeTypes
+  Repository: https://github.com/epics-base/normativeTypesCPP
+  Commit: d0022ed5f69df90b7668151c2077956e718a1f24
+
+pvAccess
+  Repository: https://github.com/epics-base/pvAccessCPP
+  Commit: c668f122362fe913ef68ee122a44839acccb3d56
+
+pvData
+  Repository: https://github.com/epics-base/pvDataCPP
+  Commit: f66492ce4bad7e513cf048e3d5c697a127d2c6ba
+
+pvDatabase
+  Repository: https://github.com/epics-base/pvDatabaseCPP
+  Commit: 48e6c9f5ef731fb1e078d744dbef53b46997e83f
+
+pva2pva
+  Repository: https://github.com/epics-base/pva2pva
+  Commit: 8fa231352dac32c08734eb04cf4b12e76895a261
+
+pvaClient
+  Repository: https://github.com/epics-base/pvaClientCPP
+  Commit: 429c47a34af853e396e51535833e74c31536ec3f
+
+PVA module sources are included as ordinary files.
+Nested Git metadata and CI-only .ci modules are excluded.
+
+2. ASYN
+-------
+Location: Support/asyn
+Upstream: https://github.com/epics-modules/asyn
+Original Git commit:
+0e6d2edfcefd2e53580f07ba159a0ef0f8a4bc55
+
+Local configuration:
+  configure/CONFIG_SITE: TIRPC=YES
+  configure/RELEASE: EPICS_BASE=$(TOP)/../epics-base
+
+3. STREAMDEVICE
+---------------
+Location: Support/StreamDevice
+Upstream: https://github.com/paulscherrerinstitute/StreamDevice
+Original Git commit:
+562dd5ad36e07989a8bbb231dcb5bd165537c7f6
+
+Local configuration:
+  SUPPORT=$(TOP)/..
+  ASYN=$(SUPPORT)/asyn
+  EPICS_BASE=$(SUPPORT)/epics-base
+  CALC disabled
+  PCRE disabled
+
+4. PHOEBUS
+----------
+Location: Support/phoebus
+Upstream: https://github.com/ControlSystemStudio/phoebus.git
+Original Git commit:
+26a11a0f4a4c5fef0faee7c46ce309bcac51b984
+
+Copied additional local files:
+  AVL415_Monitor bkup.bob
+  AVL415_Monitor.bob
+  avl415-test-settings.ini
+
+Generated Maven target directories and Git metadata excluded.
+
+5. BUILD AND TEST ENVIRONMENT
+-----------------------------
+Original development platform: Linux x86_64
+EPICS Base: R7.0.10.1-DEV
+GCC: 13.3.0
+Java: OpenJDK 21
+Python: 3.12
+
+AVL733 IOC dependencies use relative paths under Support/.
+
+6. VALIDATION
+-------------
+AVL733 IOC clean compilation: successful
+AVL733 IOC linking: successful
+Virtual serial communication using socat: successful
+Simulator communication: successful
+AVL733:DEVICE:ONLINE: 1
+AVL733:ASER:LEVEL: 353.6 g
+
+Simulator values are synthetic and are not real instrument readings.

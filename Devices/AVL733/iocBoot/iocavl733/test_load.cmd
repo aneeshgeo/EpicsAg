@@ -1,11 +1,10 @@
-cd "/home/epics/EpicsAg/Devices/AVL733"
 
-epicsEnvSet("STREAM_PROTOCOL_PATH","/home/epics/EpicsAg/Devices/AVL733/protocols")
+epicsEnvSet("STREAM_PROTOCOL_PATH","protocols")
 
 dbLoadDatabase "dbd/avl733.dbd"
 avl733_registerRecordDeviceDriver pdbbase
 
-epicsEnvSet("AVL733_TEST_PORT","/dev/pts/3")
+epicsEnvSet("AVL733_TEST_PORT","/tmp/avl733-ioc")
 drvAsynSerialPortConfigure("AVL733","$(AVL733_TEST_PORT)",0,0,0)
 asynSetOption("AVL733",0,"baud","9600")
 asynSetOption("AVL733",0,"bits","8")
