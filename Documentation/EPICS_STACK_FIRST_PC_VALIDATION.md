@@ -427,3 +427,86 @@ Virtual serial endpoints:
 ```
 
 These are test resources and must not be confused with production hardware configuration.
+---
+
+## Physical AVL733 Hardware Validation
+
+**Validation date:** 18 December 2026
+**Result:** PASS – production hardware communication and Phoebus display verified.
+
+### 1. Purpose
+
+This validation confirms communication between the physical AVL733S instrument and the existing production EPICS IOC, and verifies that the production Phoebus display presents the live measurement correctly.
+
+This is separate from the virtual serial simulator test.
+
+### 2. Production configuration
+
+| Item | Configuration |
+|---|---|
+| Production IOC executable | `/home/epics/avl733/bin/linux-x86_64/avl733` |
+| IOC startup file | `/home/epics/avl733/iocBoot/iocavl733/st.cmd` |
+| IOC working directory | `/home/epics/avl733/iocBoot/iocavl733` |
+| Serial device | `/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_BG009W8V-if00-port0` |
+| Resolved serial device | `/dev/ttyUSB0` |
+| Serial settings | 9600 baud, 8-N-1 |
+| Production serial trace | `/home/epics/avl733/logs/avl733_serial.log` |
+
+The production IOC process (PID 503405 during validation) owned `/dev/ttyUSB0`. The serial trace showed communication with the instrument, including its identification response.
+
+**Important:** This physical test used the original production executable. The repository-built executable at `Devices/AVL733/bin/linux-x86_64/avl733` was not tested against the physical instrument.
+
+### 3. Repeated PV read test
+
+Three consecutive Channel Access read tests were performed.
+
+| Test | DEVICE:ONLINE | ASER:LEVEL | ID |
+|---|---:|---:|---|
+| 1 | 1 | 561.25 g | 733S V1.60 |
+| 2 | 1 | 561.28 g | 733S V1.60 |
+| 3 | 1 | 561.25 g | 733S V1.60 |
+
+All three tests completed successfully.
+
+### 4. Live monitoring test
+
+The following command was used:
+
+`camonitor AVL733:DEVICE:ONLINE AVL733:ASER:LEVEL AVL733:ID`
+
+Observed results:
+
+- `AVL733:DEVICE:ONLINE` reported `1`.
+- `AVL733:ID` reported `733S V1.60`.
+- `AVL733:ASER:LEVEL` produced repeated live updates.
+- The observed ASER range was 561.24–561.28 g.
+- Updates were received at approximately 1–2 second intervals during the captured monitoring period.
+- No communication timeout or disconnect appeared in the supplied output.
+
+### 5. Production Phoebus verification
+
+The existing production AVL733 Phoebus display was opened and checked against the live Channel Access values.
+
+The display showed the device online and the ASER level at approximately 561 g. The user confirmed that the display was correct and its numerical value agreed with the live PV.
+
+**Result: PASS.**
+
+### 6. Validation summary
+
+| Validation item | Result |
+|---|---|
+| Physical FTDI serial connection | PASS |
+| Production IOC owns physical serial port | PASS |
+| Instrument identification | PASS |
+| Device online status | PASS |
+| Repeated Channel Access reads | PASS |
+| Live ASER monitoring | PASS |
+| Production Phoebus display | PASS |
+
+### 7. Scope and limitations
+
+This test validates the physical AVL733 instrument using the existing production IOC and production Phoebus display.
+
+It does not establish that the repository-built IOC executable has been tested against the physical instrument. That remains a separate task requiring a controlled test window and exclusive access to the physical serial port.
+
+No production IOC restart, executable replacement, serial configuration change, or instrument setpoint write was performed as part of this validation.
