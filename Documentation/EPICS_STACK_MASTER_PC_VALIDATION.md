@@ -644,4 +644,101 @@ The test did not perform instrument setpoint writes. It did not replace or modif
 
 The test used isolated Channel Access ports and temporary test files. The original production IOC was restarted after the test and verified to be communicating with the instrument.
 
-This repository-built IOC test did not include a separate Phoebus validation session. The earlier production Phoebus display verification is documented in the preceding Physical AVL733 Hardware Validation section.
+The separate repository Phoebus integration validation, including simulator and physical AVL733S testing, is documented in Section 9.
+
+## 9. Repository Phoebus Integration Validation
+
+**Validation date:** 18 December 2026
+
+The repository-built Phoebus product was tested with the repository AVL733 display:
+
+- Product: `Support/phoebus/phoebus-product/target/product-6.0.0-SNAPSHOT.jar`
+- Display: `Devices/AVL733/phoebus/displays/AVL733_MonitorGUI.bob`
+
+### 9.1 Simulator integration test
+
+The repository-built AVL733 IOC was connected to the AVL733 simulator using a temporary pseudo-terminal pair. The physical instrument and production serial port were not used for this test.
+
+| Item | Result |
+|---|---|
+| Simulator ASER level | 1700 g |
+| IOC CA server / repeater ports | 5074 / 5075 |
+| Phoebus server port | 5081 |
+| `AVL733:DEVICE:ONLINE` | 1 |
+| `AVL733:ID` | 733S V1.60 |
+| `AVL733:ASER:LEVEL` | 1700 g |
+| Phoebus display | Correct |
+| High-level warning indication | Correct |
+
+**Result: PASS – repository Phoebus successfully monitored the repository-built IOC and displayed the simulated level and warning indication.**
+
+### 9.2 Physical AVL733S integration test
+
+The repository Phoebus product was connected to the original production IOC, which was running with its existing executable and startup configuration.
+
+| Item | Result |
+|---|---|
+| Production IOC executable | `/home/epics/avl733/bin/linux-x86_64/avl733` |
+| Production startup script | `/home/epics/avl733/iocBoot/iocavl733/st.cmd` |
+| Physical serial interface | FTDI USB serial, `/dev/ttyUSB0` |
+| IOC CA server / repeater ports | 5064 / 5065 |
+| Repository Phoebus server port | 5082 |
+| `AVL733:DEVICE:ONLINE` | 1 |
+| `AVL733:ID` | 733S V1.60 |
+| `AVL733:ASER:LEVEL` | 561.3 g |
+| Phoebus displayed level | Approximately 561 g |
+
+The displayed value was consistent with the live ASER PV. The display rounded the value to an integer.
+
+**Result: PASS – repository Phoebus successfully displayed live measurements from the physical AVL733S through the original production IOC.**
+
+### 9.3 Java Channel Access (JCA) environment configuration
+
+During the initial simulator test, Phoebus did not connect to the repository IOC on CA port 5074, despite the EPICS CA environment variables being supplied.
+
+The cause was the Java Channel Access (JCA) provider configuration. Phoebus uses the `ca` provider by default. JCA requires the Java system property `-Djca.use_env=true` to use the EPICS CA environment variables.
+
+Without this property, JCA uses its configured defaults, including CA server port 5064 and repeater port 5065. Consequently, the initial Phoebus instance did not connect to the isolated IOC on port 5074.
+
+The corrected Java launch command included `-Djca.use_env=true` before `-jar`. The property was used for both the simulator and physical-device Phoebus tests.
+
+For the simulator test, the CA environment was:
+
+- `EPICS_CA_SERVER_PORT=5074`
+- `EPICS_CA_REPEATER_PORT=5075`
+- `EPICS_CA_AUTO_ADDR_LIST=NO`
+- `EPICS_CA_ADDR_LIST=127.0.0.1`
+
+For the physical production IOC test, the CA environment was:
+
+- `EPICS_CA_SERVER_PORT=5064`
+- `EPICS_CA_REPEATER_PORT=5065`
+- `EPICS_CA_AUTO_ADDR_LIST=YES`
+- `EPICS_CA_ADDR_LIST=127.0.0.1`
+
+**Important:** This is a Phoebus/JCA launch-time configuration. No global Phoebus provider default or production IOC configuration was changed.
+
+### 9.4 Phoebus integration validation summary
+
+| Validation item | Result |
+|---|---|
+| Repository Phoebus product launch | PASS |
+| Repository display loading | PASS |
+| Simulator IOC Channel Access connection | PASS |
+| Simulated ASER display (1700 g) | PASS |
+| High-level warning indication | PASS |
+| JCA environment configuration correction | PASS |
+| Physical production IOC Channel Access connection | PASS |
+| Physical AVL733S live ASER display (~561 g) | PASS |
+
+**Overall result: PASS – repository-built Phoebus and the AVL733 display were validated against both the simulator IOC and the physical AVL733S instrument.**
+
+### 9.5 Scope and production protection
+
+The simulator test used a repository-built IOC, temporary pseudo-terminal connections, isolated Channel Access ports, and temporary Phoebus user settings.
+
+The physical test used the original production IOC executable and its existing startup configuration. The production IOC was started using its original startup script, and its live PVs were checked before the Phoebus display test.
+
+No production IOC source, executable, startup configuration, serial configuration, or instrument setpoints were modified as part of the Phoebus integration validation. No instrument setpoint writes were performed.
+
+The tests establish that the repository Phoebus product can load the repository AVL733 display and monitor both simulated and physical AVL733 data when the JCA environment configuration is correct.

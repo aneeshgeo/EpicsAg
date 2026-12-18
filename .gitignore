@@ -60,3 +60,4 @@ id_ed25519*
 
 # Local Phoebus IPython history
 Support/phoebus/services/bluesky-services/ipython-profile/profile_collection_sim/history.sqlite
+Documentation/EPICS_STACK_MASTER_PC_VALIDATION_backup_*.pdf
