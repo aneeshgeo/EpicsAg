@@ -1,0 +1,166 @@
+AVL733 VM SIMULATOR – HOW TO RUN
+================================
+
+Repository: EpicsAg
+Platform: Linux Mint 22.3 VirtualBox VM
+User: epic
+Purpose: Run the AVL733 simulator, EPICS IOC and Phoebus GUI.
+
+1. START VIRTUAL SERIAL CONNECTION
+----------------------------------
+
+Open Terminal 1:
+
+cd ~/EpicsAg
+
+rm -f /tmp/avl733-ioc /tmp/avl733-sim
+
+socat -d -d PTY,raw,echo=0,link=/tmp/avl733-ioc PTY,raw,echo=0,link=/tmp/avl733-sim > /tmp/avl733-socat.log 2>&1 &
+
+This creates two virtual serial ports connecting the IOC and simulator.
+
+
+2. START AVL733 SIMULATOR
+-------------------------
+
+Open Terminal 2:
+
+cd ~/EpicsAg
+
+python3 Devices/AVL733/simulator/avl733_simulator.py 
+  --port /tmp/avl733-sim 
+  --level 561.27 
+  --rate -0.006 
+  --sensor -3.06611 
+  --temperature 23.91 
+  --voltage 24.1
+
+Keep this terminal running.
+
+
+3. START AVL733 EPICS IOC
+-------------------------
+
+Open Terminal 3:
+
+cd ~/EpicsAg/Devices/AVL733/iocBoot/iocavl733
+
+../../bin/linux-x86_64/avl733 test_simulator.cmd
+
+This starts the repository-built AVL733 IOC using the simulator configuration.
+
+Keep this terminal running.
+
+
+4. START PHOEBUS
+----------------
+
+Open Terminal 4:
+
+cd ~/phoebus
+
+./phoebus.sh
+
+Open the AVL733 display:
+
+AVL733_MonitorGUI.bob
+
+Display location in the repository:
+
+~/EpicsAg/Devices/AVL733/phoebus/displays/AVL733_MonitorGUI.bob
+
+
+5. CONFIGURE EPICS COMMAND-LINE TOOLS
+-------------------------------------
+
+Open another terminal.
+
+EPICS Base was built inside the EpicsAg repository and is not necessarily installed system-wide.
+
+Set the environment:
+
+export EPICS_BASE=$HOME/EpicsAg/Support/epics-base
+
+export PATH=$EPICS_BASE/bin/linux-x86_64:$PATH
+
+Verify:
+
+which caget
+
+caget -h
+
+
+6. CONFIGURE CHANNEL ACCESS FOR TEST IOC
+-----------------------------------------
+
+The isolated simulator IOC uses Channel Access ports 5076 and 5077.
+
+Set:
+
+export EPICS_CA_AUTO_ADDR_LIST=NO
+
+export EPICS_CA_ADDR_LIST=127.0.0.1
+
+export EPICS_CA_SERVER_PORT=5076
+
+export EPICS_CA_REPEATER_PORT=5077
+
+
+7. VERIFY IOC COMMUNICATION
+---------------------------
+
+Run:
+
+caget AVL733:DEVICE:ONLINE
+
+caget AVL733:ASER:LEVEL
+
+caget AVL733:ID
+
+Expected results:
+
+AVL733:DEVICE:ONLINE = 1
+
+AVL733:ASER:LEVEL = approximately 561.27
+
+AVL733:ID = AVL733 instrument identification
+
+
+8. MONITOR LIVE VALUES
+----------------------
+
+Run:
+
+camonitor AVL733:DEVICE:ONLINE AVL733:ASER:LEVEL AVL733:ID
+
+The ASER value should update according to the simulator configuration.
+
+Press Ctrl+C to stop monitoring.
+
+
+9. STARTUP SEQUENCE SUMMARY
+---------------------------
+
+Terminal 1: socat virtual serial connection
+Terminal 2: Python AVL733 simulator
+Terminal 3: AVL733 EPICS IOC
+Terminal 4: Phoebus GUI
+Terminal 5: EPICS caget/camonitor verification
+
+
+10. IMPORTANT NOTES
+-------------------
+
+1. Start the virtual serial connection before starting the simulator and IOC.
+
+2. Keep the socat, simulator and IOC terminals running.
+
+3. The caget terminal must have the correct EPICS Base PATH and Channel Access environment.
+
+4. The simulator IOC uses isolated Channel Access ports 5076/5077.
+
+5. These commands are intended for the VirtualBox simulator/test environment.
+
+6. They do not restart or modify the physical AVL733 production IOC configuration.
+
+7. Do not use the simulator startup configuration for the physical production instrument.
