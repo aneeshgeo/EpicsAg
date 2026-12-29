@@ -167,6 +167,7 @@
     <widget type="textupdate" version="2.0.0">
       <name>Text Update_1</name>
       <pv_name>AVL733:ASER:LEVEL</pv_name>
+      <visible>false</visible>
       <y>407</y>
       <width>90</width>
       <font>
@@ -174,10 +175,45 @@
         </font>
       </font>
       <horizontal_alignment>1</horizontal_alignment>
+      <rules>
+        <rule name="ShowWhenASERLive" prop_id="visible" out_exp="false">
+          <exp bool_exp="pv0 == 1">
+            <value>true</value>
+          </exp>
+          <pv_name>AVL733:ASER:LIVE</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>ASERUnavailableValue</name>
+      <text>---</text>
+      <visible>false</visible>
+      <x>0</x>
+      <y>407</y>
+      <width>90</width>
+      <height>20</height>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="14.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color red="255" green="0" blue="0">
+        </color>
+      </foreground_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <rules>
+        <rule name="ShowWhenASERStale" prop_id="visible" out_exp="false">
+          <exp bool_exp="pv0 == 0">
+            <value>true</value>
+          </exp>
+          <pv_name>AVL733:ASER:LIVE</pv_name>
+        </rule>
+      </rules>
     </widget>
     <widget type="tank" version="2.0.0">
       <name>Tank</name>
       <pv_name>AVL733:ASER:LEVEL</pv_name>
+      <visible>false</visible>
       <width>90</width>
       <height>407</height>
       <precision>1</precision>
@@ -196,6 +232,12 @@
       <perpendicular_tick_labels>true</perpendicular_tick_labels>
       <tank_border_width>5</tank_border_width>
       <rules>
+        <rule name="ShowTankWhenASERLive" prop_id="visible" out_exp="false">
+          <exp bool_exp="pv0 == 1">
+            <value>true</value>
+          </exp>
+          <pv_name>AVL733:ASER:LIVE</pv_name>
+        </rule>
         <rule name="LimitWarningColor" prop_id="fill_color" out_exp="false">
           <exp bool_exp="pv0 &lt; 200">
             <value>
@@ -833,12 +875,19 @@
     <widget type="progressbar" version="2.0.0">
       <name>Progress Bar</name>
       <pv_name>AVL733:ASER:LEVEL</pv_name>
+      <visible>false</visible>
       <width>855</width>
       <fill_color>
         <color red="0" green="0" blue="255">
         </color>
       </fill_color>
       <rules>
+        <rule name="ShowProgressWhenASERLive" prop_id="visible" out_exp="false">
+          <exp bool_exp="pv0 == 1">
+            <value>true</value>
+          </exp>
+          <pv_name>AVL733:ASER:LIVE</pv_name>
+        </rule>
         <rule name="Warning" prop_id="fill_color" out_exp="false">
           <exp bool_exp="pv0 &lt; 200">
             <value>
@@ -875,6 +924,32 @@
       </rules>
       <limits_from_pv>false</limits_from_pv>
       <maximum>2000.0</maximum>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>ASERUnavailableProgress</name>
+      <text>ASER DATA UNAVAILABLE</text>
+      <visible>false</visible>
+      <x>0</x>
+      <y>0</y>
+      <width>855</width>
+      <height>20</height>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="12.0">
+        </font>
+      </font>
+      <foreground_color>
+        <color red="255" green="0" blue="0">
+        </color>
+      </foreground_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <rules>
+        <rule name="ShowUnavailableWhenASERStale" prop_id="visible" out_exp="false">
+          <exp bool_exp="pv0 == 0">
+            <value>true</value>
+          </exp>
+          <pv_name>AVL733:ASER:LIVE</pv_name>
+        </rule>
+      </rules>
     </widget>
   </widget>
 </display>

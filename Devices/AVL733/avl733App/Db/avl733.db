@@ -339,6 +339,14 @@ record(longin, "AVL733:ASER:STATUS")
     field(SCAN, "1 second")
 }
 
+record(calc, "AVL733:ASER:LIVE")
+{
+    field(DESC, "ASER Measurement Data Valid")
+    field(INPA, "AVL733:ASER:STATUS.SEVR NPP")
+    field(CALC, "A=0")
+    field(SCAN, "1 second")
+}
+
 record(stringin, "AVL733:ASER:METER")
 {
     field(DESC, "ASER Meter Identification")
