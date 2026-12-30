@@ -8,6 +8,7 @@ data acquisition, monitoring and Phoebus operator interfaces.
 - Devices/       Individual instrument and device projects
 - Support/       EPICS Base, support modules and Phoebus source
 - Documentation/ Technical documentation and development notes
+- [Device Manager CAN Hardware Validation](Documentation/DEVICE_MANAGER_CAN_HARDWARE_VALIDATION.md) – Phoebus two-step SocketCAN bitrate configuration and activation validated on Kvaser hardware.
 - [AVL733 VM Simulator – How to Run](Documentation/AVL733_VM_SIMULATOR_HOW_TO_RUN.txt) – Instructions for starting the AVL733 simulator, EPICS IOC, Phoebus GUI and verifying Channel Access communication in a VirtualBox VM
 - Scripts/       Shared utilities and automation scripts
 

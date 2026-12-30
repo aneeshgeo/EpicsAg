@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>SGX-BLD1 Hardware Configuration</name>
+  <width>900</width>
+  <background_color>
+    <color red="245" green="247" blue="250">
+    </color>
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>SGX-BLD1 - HARDWARE CONFIGURATION</text>
+    <x>100</x>
+    <y>35</y>
+    <width>700</width>
+    <height>45</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="22.0">
+      </font>
+    </font>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>DeviceInfo</name>
+    <text>Device: SGX-BLD1     Protocol: CAN bus (SocketCAN)</text>
+    <x>100</x>
+    <y>95</y>
+    <width>700</width>
+    <height>30</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>InterfaceLabel</name>
+    <text>CAN interface</text>
+    <x>100</x>
+    <y>155</y>
+    <width>180</width>
+    <height>30</height>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>CanInterface</name>
+    <pv_name>loc://sgx_can_interface("can0")</pv_name>
+    <x>300</x>
+    <y>155</y>
+    <width>300</width>
+    <items>
+      <item>can0</item>
+    </items>
+    <items_from_pv>false</items_from_pv>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>BitrateLabel</name>
+    <text>CAN bitrate (bit/s)</text>
+    <x>100</x>
+    <y>210</y>
+    <width>180</width>
+    <height>30</height>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>CanBitrate</name>
+    <pv_name>loc://sgx_can_bitrate("500000")</pv_name>
+    <x>300</x>
+    <y>210</y>
+    <width>300</width>
+    <items>
+      <item>10000</item>
+      <item>20000</item>
+      <item>50000</item>
+      <item>100000</item>
+      <item>125000</item>
+      <item>250000</item>
+      <item>500000</item>
+      <item>800000</item>
+      <item>1000000</item>
+    </items>
+    <items_from_pv>false</items_from_pv>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>CanIdInfo</name>
+    <text>Device CAN ID: 598 (0x256)</text>
+    <x>100</x>
+    <y>265</y>
+    <width>500</width>
+    <height>30</height>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>RefreshInterfaces</name>
+    <actions>
+      <action type="execute">
+        <description>Discover available SocketCAN interfaces</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[
+from org.csstudio.display.builder.runtime.script import ScriptUtil
+
+try:
+    from java.lang import System, ProcessBuilder
+    from java.net import URL
+    from java.io import BufferedReader, InputStreamReader, File
+    from java.util import ArrayList
+    import json
+    import time
+
+    def fetch_discovery():
+        conn = URL("http://127.0.0.1:8765/api/discover").openConnection()
+        conn.setConnectTimeout(1500)
+        conn.setReadTimeout(5000)
+        try:
+            status = conn.getResponseCode()
+            if status != 200:
+                raise Exception("Discovery HTTP status %s" % status)
+
+            reader = BufferedReader(
+                InputStreamReader(conn.getInputStream(), "UTF-8")
+            )
+            lines = []
+            line = reader.readLine()
+            while line is not None:
+                lines.append(line)
+                line = reader.readLine()
+            reader.close()
+            return json.loads("".join(lines))
+        finally:
+            conn.disconnect()
+
+    # Reuse an existing API if it is already responding.
+    api_started = False
+
+    try:
+        result = fetch_discovery()
+    except:
+        home = str(System.getProperty("user.home"))
+        repo = home + "/EpicsAg"
+        api_script = repo + "/Devices/DeviceManager/backend/device_config_api.py"
+        log_path = repo + "/Devices/DeviceManager/backend/device_manager_api.log"
+
+        if not File(api_script).isFile():
+            raise Exception("API script not found: " + api_script)
+
+        command = ArrayList()
+        command.add("/usr/bin/setsid")
+        command.add("/usr/bin/nohup")
+        command.add("/usr/bin/python3")
+        command.add("-u")
+        command.add(api_script)
+
+        builder = ProcessBuilder(command)
+        builder.directory(File(repo))
+        builder.redirectInput(File("/dev/null"))
+        builder.redirectErrorStream(True)
+        builder.redirectOutput(File(log_path))
+
+        process = builder.start()
+        api_started = True
+
+        result = None
+        last_error = None
+
+        for attempt in range(30):
+            time.sleep(0.5)
+            try:
+                result = fetch_discovery()
+                break
+            except:
+                import sys
+                last_error = sys.exc_info()[1]
+
+        if result is None:
+            raise Exception(
+                "API did not become ready.\nLog: " + log_path +
+                "\nLast error: " + str(last_error)
+            )
+
+    # Populate the CAN interface selector.
+    control = ScriptUtil.findWidgetByName(widget, "CanInterface")
+    pv = ScriptUtil.getPrimaryPV(control)
+    current = str(pv.read().getValue()).strip()
+
+    interfaces = []
+    details = []
+
+    for item in result.get("can_interfaces", []):
+        name = item.get("name")
+        if name and name not in interfaces:
+            interfaces.append(name)
+            details.append("%s: %s, bitrate=%s" % (
+                name, item.get("state"), item.get("bitrate")
+            ))
+
+    if current and current not in interfaces:
+        interfaces.append(current)
+
+    if not interfaces:
+        interfaces = [""]
+
+    control.setItems(interfaces)
+    pv.write(current if current in interfaces else interfaces[0])
+
+    message = "CAN interface discovery completed.\n\n"
+    message += "\n".join(details) if details else "No CAN interfaces detected."
+
+    if api_started:
+        message += "\n\nDevice Manager API started successfully."
+    else:
+        message += "\n\nExisting Device Manager API reused."
+
+    ScriptUtil.showMessageDialog(widget, message)
+
+except:
+    import sys
+    error = sys.exc_info()[1]
+    ScriptUtil.showMessageDialog(
+        widget, "CAN refresh failed:\n%s" % error
+    )]]></text>
+        </script>
+      </action>
+    </actions>
+    <text>Refresh CAN Interfaces</text>
+    <x>620</x>
+    <y>155</y>
+    <width>200</width>
+    <height>35</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>SetCANBitrate</name>
+    <actions>
+      <action type="execute">
+        <description>Authenticate and set the selected CAN interface bitrate while it is DOWN</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[
+from java.net import URL
+from java.io import BufferedReader, InputStreamReader
+from org.csstudio.display.builder.runtime.script import ScriptUtil
+import json
+
+connection = None
+try:
+    def value_of(name):
+        control = ScriptUtil.findWidgetByName(widget, name)
+        return str(ScriptUtil.getPrimaryPV(control).read().getValue()).strip()
+
+    interface = value_of("CanInterface")
+    bitrate = int(value_of("CanBitrate"))
+
+    if not interface.startswith("can") or not interface[3:].isdigit():
+        raise Exception("Select a discovered CAN interface first.")
+
+    request = json.dumps({
+        "interface": interface,
+        "bitrate": bitrate
+    }).encode("utf-8")
+
+    connection = URL("http://127.0.0.1:8765/api/can/set-bitrate").openConnection()
+    connection.setRequestMethod("POST")
+    connection.setDoOutput(True)
+    connection.setConnectTimeout(5000)
+    connection.setReadTimeout(130000)
+    connection.setRequestProperty("Content-Type", "application/json")
+
+    output = connection.getOutputStream()
+    output.write(request)
+    output.close()
+
+    status = connection.getResponseCode()
+    stream = connection.getInputStream() if status < 400 else connection.getErrorStream()
+    reader = BufferedReader(InputStreamReader(stream, "UTF-8"))
+    lines = []
+    line = reader.readLine()
+    while line is not None:
+        lines.append(line)
+        line = reader.readLine()
+    reader.close()
+
+    result = json.loads("".join(lines))
+    if status != 200 or not result.get("success"):
+        raise Exception(result.get("error", "CAN operation failed (HTTP %s)" % status))
+
+    message = (
+        "CAN operation completed and verified.\n\n"
+        "Interface: %s\nBitrate: %s bit/s\nState: %s\nCAN state: %s\n\n%s"
+    ) % (
+        result.get("interface"), result.get("bitrate"),
+        result.get("state"), result.get("can_state"),
+        result.get("message", "")
+    )
+    ScriptUtil.showMessageDialog(widget, message)
+
+except Exception as error:
+    ScriptUtil.showMessageDialog(
+        widget, "CAN operation failed:\n%s" % error
+    )
+finally:
+    if connection is not None:
+        connection.disconnect()
+          ]]></text>
+        </script>
+      </action>
+    </actions>
+    <text>Set CAN Bitrate</text>
+    <x>100</x>
+    <y>335</y>
+    <width>330</width>
+    <height>50</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>ActivateCAN</name>
+    <actions>
+      <action type="execute">
+        <description>Authenticate and activate the selected interface at its configured bitrate</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[
+from java.net import URL
+from java.io import BufferedReader, InputStreamReader
+from org.csstudio.display.builder.runtime.script import ScriptUtil
+import json
+
+connection = None
+try:
+    def value_of(name):
+        control = ScriptUtil.findWidgetByName(widget, name)
+        return str(ScriptUtil.getPrimaryPV(control).read().getValue()).strip()
+
+    interface = value_of("CanInterface")
+    bitrate = int(value_of("CanBitrate"))
+
+    if not interface.startswith("can") or not interface[3:].isdigit():
+        raise Exception("Select a discovered CAN interface first.")
+
+    request = json.dumps({
+        "interface": interface,
+        "bitrate": bitrate
+    }).encode("utf-8")
+
+    connection = URL("http://127.0.0.1:8765/api/can/activate").openConnection()
+    connection.setRequestMethod("POST")
+    connection.setDoOutput(True)
+    connection.setConnectTimeout(5000)
+    connection.setReadTimeout(130000)
+    connection.setRequestProperty("Content-Type", "application/json")
+
+    output = connection.getOutputStream()
+    output.write(request)
+    output.close()
+
+    status = connection.getResponseCode()
+    stream = connection.getInputStream() if status < 400 else connection.getErrorStream()
+    reader = BufferedReader(InputStreamReader(stream, "UTF-8"))
+    lines = []
+    line = reader.readLine()
+    while line is not None:
+        lines.append(line)
+        line = reader.readLine()
+    reader.close()
+
+    result = json.loads("".join(lines))
+    if status != 200 or not result.get("success"):
+        raise Exception(result.get("error", "CAN operation failed (HTTP %s)" % status))
+
+    message = (
+        "CAN operation completed and verified.\n\n"
+        "Interface: %s\nBitrate: %s bit/s\nState: %s\nCAN state: %s\n\n%s"
+    ) % (
+        result.get("interface"), result.get("bitrate"),
+        result.get("state"), result.get("can_state"),
+        result.get("message", "")
+    )
+    ScriptUtil.showMessageDialog(widget, message)
+
+except Exception as error:
+    ScriptUtil.showMessageDialog(
+        widget, "CAN operation failed:\n%s" % error
+    )
+finally:
+    if connection is not None:
+        connection.disconnect()
+          ]]></text>
+        </script>
+      </action>
+    </actions>
+    <text>Activate CAN Interface</text>
+    <x>450</x>
+    <y>335</y>
+    <width>330</width>
+    <height>50</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>SafetyNote</name>
+    <text>Set bitrate while DOWN, then activate. Administrator authentication is required for each operation. Only the selected interface is changed.</text>
+    <x>100</x>
+    <y>415</y>
+    <width>700</width>
+    <height>45</height>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Back</name>
+    <actions>
+      <action type="open_display">
+        <description>Back to Device Manager</description>
+        <file>DeviceManager.bob</file>
+        <target>replace</target>
+      </action>
+    </actions>
+    <text>Back to Device Manager</text>
+    <x>570</x>
+    <y>500</y>
+    <width>230</width>
+    <height>45</height>
+    <tooltip>$(actions)</tooltip>
+  </widget>
+</display>

@@ -1,0 +1,374 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<display version="2.0.0">
+  <name>AVL733 Hardware Configuration</name>
+  <width>850</width>
+  <height>660</height>
+
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>AVL733 - HARDWARE CONFIGURATION</text>
+    <x>40</x><y>25</y><width>700</width><height>40</height>
+  </widget>
+
+  <widget type="label" version="2.0.0">
+    <name>NameLabel</name><text>Device name</text>
+    <x>50</x><y>100</y><width>180</width><height>30</height>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>DeviceName</name>
+    <pv_name>loc://avl733_name("AVL733")</pv_name>
+    <x>250</x><y>100</y><width>350</width><height>30</height>
+  <format>6</format></widget>
+
+  <widget type="label" version="2.0.0">
+    <name>PortLabel</name><text>Serial port</text>
+    <x>50</x><y>155</y><width>180</width><height>30</height>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>SerialPort</name>
+    <pv_name>loc://avl733_port("")</pv_name>
+    <x>250</x><y>155</y><width>450</width><height>30</height>
+    <items></items>
+    <items_from_pv>false</items_from_pv>
+    <editable>true</editable>
+  </widget>
+
+  <widget type="action_button" version="3.0.0">
+    <name>RefreshPorts</name>
+    <text>Refresh Ports</text>
+    <x>500</x><y>195</y><width>200</width><height>35</height>
+    <actions>
+      <action type="execute">
+        <description>Discover serial ports on IOC host</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[
+from java.net import URL
+from java.io import BufferedReader, InputStreamReader
+from org.csstudio.display.builder.runtime.script import ScriptUtil
+import json
+
+connection = None
+
+try:
+    connection = URL("http://127.0.0.1:8765/api/discover").openConnection()
+    connection.setConnectTimeout(3000)
+    connection.setReadTimeout(5000)
+
+    status = connection.getResponseCode()
+    if status != 200:
+        raise Exception("HTTP status %s" % status)
+
+    reader = BufferedReader(InputStreamReader(connection.getInputStream(), "UTF-8"))
+    lines = []
+    line = reader.readLine()
+    while line is not None:
+        lines.append(line)
+        line = reader.readLine()
+    reader.close()
+
+    result = json.loads("".join(lines))
+    control = ScriptUtil.findWidgetByName(widget, "SerialPort")
+    pv = ScriptUtil.getPrimaryPV(control)
+    current_value = pv.read()
+    current = str(current_value.getValue()).strip()
+
+    ports = []
+    for item in result.get("serial_ports", []):
+        if item.get("available"):
+            port = item["path"]
+            if port not in ports:
+                ports.append(port)
+
+    if current and current not in ports:
+        ports.append(current)
+
+    if not ports:
+        ports = [""]
+
+    control.setItems(ports)
+
+    if current:
+        pv.write(current)
+
+    ScriptUtil.showMessageDialog(
+        widget,
+        "Serial-port discovery completed.\n\n"
+        + "Available ports: %s\nCurrent selection: %s"
+        % (len([p for p in ports if p]), current or "(none)")
+        + "\n\nVirtual ports may be test-only. Type a path manually if needed."
+    )
+
+except Exception as error:
+    ScriptUtil.showMessageDialog(widget, "Port discovery failed:\n%s" % error)
+
+finally:
+    if connection is not None:
+        connection.disconnect()
+          ]]></text>
+        </script>
+      </action>
+    </actions>
+  </widget>
+
+  <widget type="label" version="2.0.0">
+    <name>BaudLabel</name><text>Baud rate</text>
+    <x>50</x><y>210</y><width>180</width><height>30</height>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>BaudRate</name>
+    <pv_name>loc://avl733_baud("9600")</pv_name>
+    <x>250</x><y>210</y><width>180</width><height>30</height>
+    <items><item>9600</item><item>19200</item><item>38400</item><item>57600</item><item>115200</item></items>
+    <items_from_pv>false</items_from_pv>
+  </widget>
+
+  <widget type="label" version="2.0.0">
+    <name>ParityLabel</name><text>Parity</text>
+    <x>50</x><y>265</y><width>180</width><height>30</height>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>Parity</name>
+    <pv_name>loc://avl733_parity("none")</pv_name>
+    <x>250</x><y>265</y><width>180</width><height>30</height>
+    <items><item>none</item><item>even</item><item>odd</item></items>
+    <items_from_pv>false</items_from_pv>
+  </widget>
+
+  <widget type="label" version="2.0.0">
+    <name>StopLabel</name><text>Stop bits</text>
+    <x>50</x><y>320</y><width>180</width><height>30</height>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>StopBits</name>
+    <pv_name>loc://avl733_stop("1")</pv_name>
+    <x>250</x><y>320</y><width>180</width><height>30</height>
+    <items><item>1</item><item>2</item></items>
+    <items_from_pv>false</items_from_pv>
+  </widget>
+
+  <widget type="label" version="2.0.0">
+    <name>DataBitsLabel</name><text>Data bits</text>
+    <x>50</x><y>365</y><width>180</width><height>30</height>
+  </widget>
+  <widget type="combo" version="2.0.0">
+    <name>DataBits</name>
+    <pv_name>loc://avl733_databits("8")</pv_name>
+    <x>250</x><y>365</y><width>180</width><height>30</height>
+    <items><item>7</item><item>8</item></items>
+    <items_from_pv>false</items_from_pv>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>PVPrefixLabel</name><text>EPICS PV prefix</text>
+    <x>50</x><y>410</y><width>180</width><height>30</height>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>PVPrefix</name>
+    <pv_name>loc://avl733_prefix("AVL733")</pv_name>
+    <x>250</x><y>410</y><width>350</width><height>30</height>
+    <format>6</format>
+  </widget>
+
+  <widget type="action_button" version="3.0.0">
+    <name>LoadSettings</name>
+    <text>Load Saved Settings</text>
+    <x>500</x><y>520</y><width>220</width><height>45</height>
+    <actions>
+      <action type="execute">
+        <description>Load saved AVL733 configuration</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[
+from java.net import URL
+from java.io import BufferedReader, InputStreamReader
+from org.csstudio.display.builder.runtime.script import ScriptUtil
+import json
+
+connection = None
+
+try:
+    connection = URL("http://127.0.0.1:8765/api/config/AVL733").openConnection()
+    connection.setConnectTimeout(3000)
+    connection.setReadTimeout(5000)
+
+    status = connection.getResponseCode()
+    if status != 200:
+        raise Exception("HTTP status %s" % status)
+
+    reader = BufferedReader(InputStreamReader(connection.getInputStream(), "UTF-8"))
+    lines = []
+    line = reader.readLine()
+    while line is not None:
+        lines.append(line)
+        line = reader.readLine()
+    reader.close()
+
+    result = json.loads("".join(lines))
+    config = result["config"]
+    serial = config["connection"]
+
+    values = {
+        "DeviceName": config["name"],
+        "SerialPort": serial["port"],
+        "BaudRate": serial["baud_rate"],
+        "Parity": serial["parity"],
+        "StopBits": serial["stop_bits"],
+        "DataBits": serial["data_bits"],
+        "PVPrefix": config["epics"]["pv_prefix"]
+    }
+
+    for name, value in values.items():
+        control = ScriptUtil.findWidgetByName(widget, name)
+        pv = ScriptUtil.getPrimaryPV(control)
+        clean_value = str(value).strip()
+
+        if name == "SerialPort":
+            choices = [str(item) for item in control.getItems()]
+            if clean_value and clean_value not in choices:
+                choices.append(clean_value)
+            control.setItems(choices)
+
+        pv.write(clean_value)
+
+    ScriptUtil.showMessageDialog(
+        widget,
+        "Saved AVL733 settings loaded into the form.\n\n"
+        + "Device: %s\nSerial port: %s\nBaud rate: %s\nParity: %s\nStop bits: %s"
+        % (config["name"], serial["port"], serial["baud_rate"],
+           serial["parity"], serial["stop_bits"])
+    )
+
+except Exception as error:
+    ScriptUtil.showMessageDialog(widget, "Could not load settings:\n%s" % error)
+
+finally:
+    if connection is not None:
+        connection.disconnect()
+          ]]></text>
+        </script>
+      </action>
+    </actions>
+  </widget>
+
+  <widget type="action_button" version="3.0.0">
+    <name>SaveSettings</name>
+    <text>Save Settings</text>
+    <x>500</x><y>575</y><width>220</width><height>45</height>
+    <actions>
+      <action type="execute">
+        <description>Save AVL733 configuration without restarting IOC</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[
+from java.net import URL
+from java.io import BufferedReader, InputStreamReader
+from org.csstudio.display.builder.runtime.script import ScriptUtil
+import json
+
+connection = None
+
+try:
+    def value_of(name):
+        control = ScriptUtil.findWidgetByName(widget, name)
+        return str(ScriptUtil.getPrimaryPV(control).read().getValue()).strip()
+
+    config = {
+        "schema_version": 1,
+        "device_type": "AVL733",
+        "name": value_of("DeviceName"),
+        "connection": {
+            "type": "serial",
+            "port": value_of("SerialPort"),
+            "baud_rate": int(value_of("BaudRate")),
+            "data_bits": int(value_of("DataBits")),
+            "parity": value_of("Parity").lower(),
+            "stop_bits": int(value_of("StopBits"))
+        },
+        "epics": {"pv_prefix": value_of("PVPrefix")}
+    }
+
+    body = json.dumps(config).encode("utf-8")
+    connection = URL("http://127.0.0.1:8765/api/config/AVL733").openConnection()
+    connection.setRequestMethod("POST")
+    connection.setDoOutput(True)
+    connection.setConnectTimeout(3000)
+    connection.setReadTimeout(5000)
+    connection.setRequestProperty("Content-Type", "application/json")
+
+    output = connection.getOutputStream()
+    output.write(body)
+    output.close()
+
+    status = connection.getResponseCode()
+    stream = connection.getInputStream() if status < 400 else connection.getErrorStream()
+    reader = BufferedReader(InputStreamReader(stream, "UTF-8"))
+    lines = []
+    line = reader.readLine()
+    while line is not None:
+        lines.append(line)
+        line = reader.readLine()
+    reader.close()
+
+    result = json.loads("".join(lines))
+    if status != 200 or not result.get("success"):
+        raise Exception(result.get("error", "HTTP status %s" % status))
+
+    message = "Settings saved successfully.\n\nSaved to: %s\nPending IOC restart: %s\nThe running IOC was not restarted." % (
+        result.get("saved_to"), result.get("pending_restart"))
+    if result.get("warnings"):
+        message += "\nWarnings: " + "; ".join(result["warnings"])
+    ScriptUtil.showMessageDialog(widget, message)
+
+except Exception as error:
+    ScriptUtil.showMessageDialog(widget, "Save failed:\n%s" % error)
+
+finally:
+    if connection is not None:
+        connection.disconnect()
+          ]]></text>
+        </script>
+      </action>
+    </actions>
+  </widget>
+
+  <widget type="action_button" version="3.0.0">
+    <name>ReadValues</name>
+    <text>Read Form Values</text>
+    <x>250</x><y>520</y><width>220</width><height>45</height>
+    <actions>
+      <action type="execute">
+        <description>Read local form values</description>
+        <script file="EmbeddedPy">
+          <text>
+from org.csstudio.display.builder.runtime.script import ScriptUtil
+
+names = ["DeviceName", "SerialPort", "BaudRate", "DataBits", "Parity", "StopBits", "PVPrefix"]
+values = []
+
+for name in names:
+    control = ScriptUtil.findWidgetByName(widget, name)
+    pv = ScriptUtil.getPrimaryPV(control)
+    value = pv.read()
+    values.append("%s = %s" % (name, value))
+
+ScriptUtil.showMessageDialog(widget, "\n".join(values))
+          </text>
+        </script>
+      </action>
+    </actions>
+  </widget>
+
+  <widget type="action_button" version="3.0.0">
+    <name>Back</name>
+    <actions>
+      <action type="open_display">
+        <file>DeviceManager.bob</file>
+        <target>replace</target>
+        <description>Back to Device Manager</description>
+      </action>
+    </actions>
+    <text>Back to Device Manager</text>
+    <x>50</x>
+    <y>575</y>
+    <width>220</width>
+    <height>45</height>
+  </widget>
+
+</display>

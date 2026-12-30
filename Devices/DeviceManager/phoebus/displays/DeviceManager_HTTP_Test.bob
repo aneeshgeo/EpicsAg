@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>DeviceManager HTTP Test</name>
+  <width>700</width>
+  <height>300</height>
+  <widget type="action_button" version="3.0.0">
+    <name>Test HTTP API</name>
+    <text>Test DeviceManager API</text>
+    <x>100</x>
+    <y>100</y>
+    <width>250</width>
+    <height>60</height>
+    <actions>
+      <action type="execute">
+        <description>Read DeviceManager discovery API</description>
+        <script file="EmbeddedPy">
+          <text><![CDATA[
+from java.net import URL
+from java.io import BufferedReader, InputStreamReader
+from org.csstudio.display.builder.runtime.script import ScriptUtil
+
+connection = None
+try:
+    connection = URL("http://127.0.0.1:8765/api/discover").openConnection()
+    connection.setConnectTimeout(3000)
+    connection.setReadTimeout(5000)
+
+    status = connection.getResponseCode()
+    reader = BufferedReader(InputStreamReader(connection.getInputStream(), "UTF-8"))
+    lines = []
+    line = reader.readLine()
+    while line is not None:
+        lines.append(line)
+        line = reader.readLine()
+    reader.close()
+
+    response = "".join(lines)
+    ScriptUtil.showMessageDialog(
+        widget,
+        "HTTP status: %s\n\n%s" % (status, response[:1200])
+    )
+except Exception as error:
+    ScriptUtil.showMessageDialog(widget, "DeviceManager API test failed:\n%s" % error)
+finally:
+    if connection is not None:
+        connection.disconnect()
+          ]]></text>
+        </script>
+      </action>
+    </actions>
+  </widget>
+</display>

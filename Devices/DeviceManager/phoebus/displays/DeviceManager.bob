@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>EpicsAg Device Manager</name>
+  <width>900</width>
+  <height>550</height>
+  <background_color>
+    <color red="245" green="247" blue="250">
+    </color>
+  </background_color>
+
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <text>EPICSAG DEVICE MANAGER</text>
+    <x>180</x>
+    <y>55</y>
+    <width>540</width>
+    <height>55</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="26.0">
+      </font>
+    </font>
+  </widget>
+
+  <widget type="label" version="2.0.0">
+    <name>Subtitle</name>
+    <text>Select a device to configure its hardware connection</text>
+    <x>150</x>
+    <y>125</y>
+    <width>600</width>
+    <height>35</height>
+    <font>
+      <font family="Liberation Sans" style="PLAIN" size="16.0">
+      </font>
+    </font>
+  </widget>
+
+  <widget type="action_button" version="3.0.0">
+    <name>AVL733</name>
+    <actions>
+      <action type="open_display">
+        <file>AVL733_Config.bob</file>
+        <target>replace</target>
+        <description>Configure AVL733</description>
+      </action>
+    </actions>
+    <text>AVL733 - Serial Device</text>
+    <x>245</x>
+    <y>220</y>
+    <width>410</width>
+    <height>65</height>
+    <tooltip>Configure AVL733 serial connection</tooltip>
+  </widget>
+
+  <widget type="action_button" version="3.0.0">
+    <name>SGX-BLD1</name>
+    <actions>
+      <action type="open_display">
+        <file>SGX_BLD1_Config.bob</file>
+        <target>replace</target>
+        <description>Configure SGX-BLD1</description>
+      </action>
+    </actions>
+    <text>SGX-BLD1 - CAN Device</text>
+    <x>245</x>
+    <y>315</y>
+    <width>410</width>
+    <height>65</height>
+    <tooltip>Configure SGX-BLD1 CAN connection</tooltip>
+  </widget>
+
+  <widget type="label" version="2.0.0">
+    <name>Footer</name>
+    <text>Device settings are stored on the IOC host and require an IOC restart to take effect.</text>
+    <x>80</x>
+    <y>455</y>
+    <width>740</width>
+    <height>35</height>
+  </widget>
+</display>
